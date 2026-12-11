@@ -14,9 +14,13 @@ require_once __DIR__ . '/php/render.php';
 
 $type    = strtolower((string)($_GET['type'] ?? ''));
 $id      = (string)($_GET['id'] ?? '');
-// 模板名走 tpl（旧链接用 page=模板名）；page 现在专指分页号，
-// 只有「page 不是纯数字」时才当作模板名，兼容历史地址。
-$page    = (string)($_GET['tpl'] ?? '');
+/*
+ * 模板名与分页号都用过 page 这个名字，必须拆开：
+ *   - pt / tpl ：nginx 传进来的模板名（新写法）
+ *   - page     ：只有当它不是纯数字时才当模板名（兼容老链接 /news.html）
+ *   - 分页号    ：统一走 p（老的 ?page=2 由 tags.php 里的兜底逻辑处理）
+ */
+$page    = (string)($_GET['pt'] ?? $_GET['tpl'] ?? '');
 if ($page === '') {
     $raw = (string)($_GET['page'] ?? '');
     if ($raw !== '' && !ctype_digit($raw)) $page = $raw;
