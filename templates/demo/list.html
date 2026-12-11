@@ -1,0 +1,49 @@
+{wzcms:include file="_head"}
+<main>
+
+<!-- 通用列表模板：自动显示当前栏目的信息 + 该栏目的内容列表 -->
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumb" aria-label="面包屑">
+      <a href="/index.html">首页</a> ›
+      <span class="current">{wzcms:cat_name}</span>
+    </nav>
+    <h1>{wzcms:cat_title}</h1>
+    {wzcms:if curcat.custom_desc}<p>{wzcms:cat_custom_desc}</p>{/wzcms:if}
+    <div class="page-stats">
+      <div><b>{wzcms:cat_count}</b><small>条内容</small></div>
+      <div><b>{wzcms:cat_name}</b><small>所属栏目</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid">
+      <!-- 不写 type：自动跟随当前栏目的内容模型；不写 cat：自动只取本栏目内容 -->
+      {wzcms:list paged=1 num=9}
+      <article class="card" data-reveal>
+        <div class="card-cover">
+          {wzcms:if item.image}
+          <img src="[list:image]" alt="[list:title]" loading="lazy">
+          {else}
+          <span>[list:mono]</span>
+          {/wzcms:if}
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span>[list:date]</span><span>[list:catname]</span></div>
+          <h3 class="card-title"><a href="[list:url]">[list:title]</a></h3>
+          <p class="card-text">[list:summary len=80]</p>
+          <span class="card-link">阅读全文 →</span>
+        </div>
+      </article>
+      {/wzcms:list}
+    </div>
+
+    <div class="pager-wrap">{wzcms:pager}</div>
+  </div>
+</section>
+
+</main>
+
+{wzcms:include file="_foot"}

@@ -1,0 +1,89 @@
+{wzcms:set title="联系我们 — WZCMS Demo" desc="WZCMS Demo 的联系页示例，内置询盘表单，提交后进入后台「询盘管理」。" keywords="WZCMS,Demo,联系" fallback="1"}
+{wzcms:include file="_head"}
+<main>
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumb" aria-label="面包屑">
+      <a href="/index.html">首页</a> ›
+      <span class="current">联系我们</span>
+    </nav>
+    <h1>联系我们</h1>
+    <p>先聊清楚需求，再谈方案。下面的表单提交后会进入后台的「询盘管理」。</p>
+    <div class="page-stats">
+      <div><b>{wzcms:phone_display}</b><small>咨询电话</small></div>
+      <div><b>{wzcms:email}</b><small>商务邮箱</small></div>
+      <div><b>{wzcms:hours}</b><small>工作时间</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid grid--2">
+      <div class="form-card" data-reveal>
+        <h2>需求说明</h2>
+        <p style="color:var(--muted);font-size:14.5px">填得越具体，回复越有用。</p>
+
+        <form data-validate novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="c-name">称呼<span style="color:#d33">*</span></label>
+              <input id="c-name" name="name" type="text" placeholder="怎么称呼你" data-required autocomplete="name">
+              <span class="err-msg">请填写称呼</span>
+            </div>
+            <div class="field">
+              <label for="c-phone">手机号<span style="color:#d33">*</span></label>
+              <input id="c-phone" name="phone" type="tel" placeholder="11 位手机号" data-required autocomplete="tel">
+              <span class="err-msg">请填写正确的手机号</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="c-type">需求类型</label>
+            <select id="c-type" name="type">
+              <option>网站建设</option>
+              <option>小程序</option>
+              <option>电商系统</option>
+              <option>内容维护</option>
+              <option>其它</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="c-budget">预算范围</label>
+            <select id="c-budget" name="budget">
+              <option>暂不确定</option>
+              <option>5000 元以内</option>
+              <option>5000 – 20000 元</option>
+              <option>20000 – 50000 元</option>
+              <option>50000 元以上</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="c-msg">需求说明</label>
+            <textarea id="c-msg" name="message" rows="5" placeholder="简单说说你的行业、想解决的问题，或者参考的网站"></textarea>
+          </div>
+
+          <div class="form-success" role="status">已收到你的信息，我们会尽快联系你。</div>
+          <button class="btn" type="submit">提交需求</button>
+        </form>
+      </div>
+
+      <div class="form-card" data-reveal>
+        <h2>联系方式</h2>
+        <p>工作时间内一般一个工作日内回复。</p>
+        <p><b>咨询电话 / 微信：</b><a href="tel:{wzcms:phone}" style="color:var(--brand)">{wzcms:phone_display}</a></p>
+        <p><b>商务邮箱：</b><a href="mailto:{wzcms:email}" style="color:var(--brand)">{wzcms:email}</a></p>
+        <p><b>工作时间：</b>{wzcms:hours}</p>
+        <p><b>公司地址：</b>{wzcms:address}</p>
+        <p><b>备案号：</b>{wzcms:icp}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+{wzcms:include file="_foot"}

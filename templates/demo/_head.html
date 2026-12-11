@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{wzcms:title}</title>
+<meta name="description" content="{wzcms:seo_description}">
+<meta name="keywords" content="{wzcms:keywords}">
+<meta property="og:title" content="{wzcms:title}">
+<meta property="og:description" content="{wzcms:seo_description}">
+<meta property="og:type" content="website">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/templates/demo/assets/demo.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="/index.html">
+        <img class="brand-mark" src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <span>
+          <span class="brand-name">{wzcms:site_name}</span>
+          <span class="brand-sub">{wzcms:slogan}</span>
+        </span>
+      </a>
+
+      <ul class="nav-menu">
+        {wzcms:nav}
+        <li>
+          <a class="nav-link[item:active]" href="[item:url]" target="[item:target]">[item:name]</a>
+          {wzcms:if item.children}
+          <div class="dropdown">{wzcms:subnav}<a class="[item:active_class]" href="[item:url]" target="[item:target]">[item:name]</a>{/wzcms:subnav}</div>
+          {/wzcms:if}
+        </li>
+        {/wzcms:nav}
+      </ul>
+
+      <div class="nav-actions">
+        <a class="btn btn--sm" href="/contact.html">联系我们</a>
+        <button class="menu-toggle" type="button" aria-label="打开菜单" aria-controls="nav-menu">☰</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>

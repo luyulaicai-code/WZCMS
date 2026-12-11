@@ -1,0 +1,23 @@
+# 标签编译缓存（自动重建，可随时删除）
+runtime/tpl/*.php
+
+# 后台上传的图片与附件：只保留目录守卫文件
+uploads/*
+!uploads/.htaccess
+!uploads/.gitkeep
+
+# 本地配置与密钥
+.env
+config.local.php
+
+# 数据库导出与部署产物
+*.sql.gz
+deploy/
+backup/
+*.tar.gz
+*.zip
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+*.log

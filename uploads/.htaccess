@@ -1,0 +1,31 @@
+# 上传目录安全策略：这里只应有图片，不允许任何脚本被解析执行。
+# 即使将来某处配置把 .html/.php 交给 PHP 解析，本文件也能挡住木马落地执行。
+
+# 关闭目录列表与 CGI
+Options -Indexes -ExecCGI
+
+# 解除脚本处理器，防止被当作 PHP/其他脚本执行
+<IfModule mod_mime.c>
+    RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phar .html .htm .shtml
+    RemoveType .php .phtml .phar
+    AddType text/plain .php .phtml .phar .html .htm .shtml
+</IfModule>
+
+# 直接拒绝访问脚本类扩展名（正常图片不受影响）
+<FilesMatch "\.(php|phtml|phar|php[0-9]|pl|py|cgi|sh|asp|aspx|jsp|shtml|htm|html)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# 上传文件只允许被当作下载/静态资源，不附带任何脚本能力
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>

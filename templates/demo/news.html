@@ -1,0 +1,50 @@
+{wzcms:set title="资讯中心 — WZCMS Demo" desc="WZCMS Demo 的资讯栏目示例，展示列表模板、字段标签与分页的用法。" keywords="WZCMS,Demo,资讯" fallback="1"}
+{wzcms:include file="_head"}
+<main>
+
+<!-- 模型专属模板示例：资讯栏目固定用这一个文件 -->
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumb" aria-label="面包屑">
+      <a href="/index.html">首页</a> ›
+      <span class="current">资讯中心</span>
+    </nav>
+    <h1>资讯中心</h1>
+    <p>这里用固定的文案与栏目筛选条；栏目页仍可另外指定自己的列表页模板。</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">全部资讯</span>
+      <h2 class="section-title">最新文章</h2>
+    </div>
+
+    <div class="grid">
+      {wzcms:list type=news paged=1 num=9}
+      <article class="card" data-reveal>
+        <div class="card-cover">
+          {wzcms:if item.image}
+          <img src="[list:image]" alt="[list:title]" loading="lazy">
+          {else}
+          <span>[list:mono]</span>
+          {/wzcms:if}
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span>[list:date]</span><span>[list:catname]</span></div>
+          <h3 class="card-title"><a href="[list:url]">[list:title]</a></h3>
+          <p class="card-text">[list:summary len=80]</p>
+          <span class="card-link">阅读全文 →</span>
+        </div>
+      </article>
+      {/wzcms:list}
+    </div>
+
+    <div class="pager-wrap">{wzcms:pager}</div>
+  </div>
+</section>
+
+</main>
+
+{wzcms:include file="_foot"}

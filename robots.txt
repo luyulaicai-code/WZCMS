@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /preview/
+Disallow: /php/
+Disallow: /runtime/
+Disallow: /uploads/
+Disallow: /database.sql

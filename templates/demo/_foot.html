@@ -1,0 +1,66 @@
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <a class="brand" href="/index.html">
+          <img class="brand-mark" src="/assets/img/logo.svg" alt="" width="34" height="34">
+          <span>
+            <span class="brand-name">{wzcms:site_name}</span>
+            <span class="brand-sub">{wzcms:slogan}</span>
+          </span>
+        </a>
+        <p>{wzcms:company} —— 这是一套演示用的企业内容管理系统：后台存内容，模板写标签，前台自动显示。</p>
+        <div class="footer-contact">
+          <a href="tel:{wzcms:phone}" data-site="phone">电话：{wzcms:phone_display}</a>
+          <a href="mailto:{wzcms:email}" data-site="email">邮箱：{wzcms:email}</a>
+          <span data-site="address">地址：{wzcms:address}</span>
+        </div>
+      </div>
+
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          {wzcms:nav exclude="首页"}
+          <li><a href="[nav:url]">[nav:name]</a></li>
+          {/wzcms:nav}
+        </ul>
+      </div>
+
+      <div>
+        <h4>快速入口</h4>
+        <ul>
+          <li><a href="/manual.html">标签说明</a></li>
+          <li><a href="/admin/">管理后台</a></li>
+          <li><a href="/contact.html">联系我们</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>咨询与报价</h4>
+        <p style="font-size:14px">留下联系方式，我们会在一个工作日内回复。</p>
+        <form data-validate novalidate>
+          <div class="field">
+            <input type="tel" name="phone" placeholder="手机号" aria-label="手机号" data-required autocomplete="tel">
+            <span class="err-msg">请填写正确的手机号</span>
+          </div>
+          <button class="btn btn--sm" type="submit">立即提交</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>{wzcms:copyright}</span>
+      <div>
+        <a href="{wzcms:icp}" target="_blank" rel="noopener">{wzcms:icp}</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span>已提交</span></div>
+
+<script src="/templates/demo/assets/demo.js"></script>
+</body>
+</html>

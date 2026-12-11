@@ -1,0 +1,32 @@
+{wzcms:set title="页面不存在（404） — WZCMS Demo" desc="你访问的页面不存在或已被移动。可以返回首页，或从下面的栏目入口继续。" keywords="404,页面不存在,WZCMS" fallback="1"}
+{wzcms:include file="_head"}
+<main>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">404</span>
+    <h1>这个页面走丢了</h1>
+    <p>链接可能已经失效、页面被移动，或者地址输入有误。别急，从下面这些入口重新出发就行。</p>
+    <p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn" href="/index.html">返回首页</a>
+      <a class="btn btn--ghost" href="/contact.html">告诉我们你要找什么</a>
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid">
+      {wzcms:catlist type=news}
+      <a class="tile" href="[cat:url]">
+        <b>[cat:name]</b>
+        <small>[cat:count] 条内容</small>
+      </a>
+      {/wzcms:catlist}
+    </div>
+  </div>
+</section>
+
+</main>
+
+{wzcms:include file="_foot"}

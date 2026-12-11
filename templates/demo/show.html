@@ -1,0 +1,67 @@
+{wzcms:include file="_head"}
+<main>
+
+<!-- 通用详情模板：自动显示当前栏目的信息 + 这条内容的全部字段 -->
+{wzcms:detail}
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumb" aria-label="面包屑">
+      <a href="/index.html">首页</a> ›
+      <a href="[curcat:url]">{wzcms:cat_name}</a> ›
+      <span class="current">[detail:title]</span>
+    </nav>
+    <h1>[detail:title]</h1>
+    {wzcms:if item.intro}<p>[detail:intro]</p>{/wzcms:if}
+    <div class="article-meta">
+      <span>[detail:catname]</span>
+      <span>[detail:date]</span>
+      {wzcms:if item.price}<span>[detail:price] [detail:unit]</span>{/wzcms:if}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap article-wrap">
+    {wzcms:if item.image}<div class="article-cover"><img src="[detail:image]" alt="[detail:title]" width="1200" height="720"></div>{/wzcms:if}
+
+    <div class="prose">[detail:content]</div>
+
+    {wzcms:if item.points}
+    <div class="points">
+      <h3>要点</h3>
+      <ul>
+        {wzcms:each field="points"}<li>[item:value]</li>{/wzcms:each}
+      </ul>
+    </div>
+    {/wzcms:if}
+
+    <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn btn--ghost" href="[curcat:url]">返回 {wzcms:cat_name}</a>
+      <a class="btn" href="/contact.html">咨询相关需求</a>
+    </p>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">更多内容</span>
+      <h2 class="section-title">相关内容</h2>
+    </div>
+    <div class="grid">
+      {wzcms:related num=3}
+      <article class="card">
+        <div class="card-body">
+          <div class="card-meta"><span>[list:date]</span><span>[list:catname]</span></div>
+          <h3 class="card-title"><a href="[list:url]">[list:title]</a></h3>
+          <p class="card-text">[list:summary len=60]</p>
+        </div>
+      </article>
+      {/wzcms:related}
+    </div>
+  </div>
+</section>
+{/wzcms:detail}
+</main>
+
+{wzcms:include file="_foot"}

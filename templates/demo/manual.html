@@ -1,0 +1,990 @@
+{wzcms:set title="WZCMS 标签说明_标签写法与完整示例 — WZCMS Demo" desc="WZCMS 标签说明：标签怎么写在模板里，站点信息、SEO、导航、栏目、内容列表、详情、专题、询盘表单、统计条件、友情链接、自定义标签的写法与完整示例，列表类与表单类可直接照抄。" keywords="WZCMS标签说明,标签写法,模板标签,列表标签,表单标签,企业建站,内容管理" fallback="1"}
+{wzcms:include file="_head"}
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumb" aria-label="面包屑"><a href="/index.html">首页</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg><a href="/website.html">网站建设</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg><span class="current">标签说明</span></nav>
+    <h1>标签说明：每个标签怎么写、显示什么</h1>
+    <p>WZCMS 的模板就是「纯 HTML + 标签」。标签负责把后台录的内容插到页面里：换公司电话、加一篇文章、多一个栏目，都只改后台，模板不用动。这一页把每一种标签的写法、参数、可用字段列清楚，列表类和表单类都给了能直接照抄的完整示例。</p>
+    <div class="hero-cta">
+      <a class="btn btn--lg" href="#sec-basic">从「标签怎么写」看起 <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--lg btn--light" href="#sec-list">直接看列表 / 表单完整示例</a>
+    </div>
+    <div class="page-stats">
+      <div><b>40+</b><small>单标签</small></div>
+      <div><b>10 个</b><small>块标签</small></div>
+      <div><b>照抄即用</b><small>不用懂代码</small></div>
+      <div><b>即改即现</b><small>后台改完刷新生效</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap doc-layout">
+    <aside class="doc-nav" aria-label="标签说明目录">
+      <ul>
+        <li><a href="#top">回到开头</a></li>
+      </ul>
+      <ul>
+        <li><a href="#sec-basic">一、标签怎么写</a></li>
+        <li><a href="#sec-site">二、站点信息标签</a></li>
+        <li><a href="#sec-seo">三、标题与 SEO 标签</a></li>
+        <li><a href="#sec-nav">四、导航标签</a></li>
+        <li><a href="#sec-cat">五、栏目标签与栏目页</a></li>
+        <li><a href="#sec-list">六、内容列表标签（完整示例）</a></li>
+        <li><a href="#sec-detail">七、详情页标签（参数 / 字段 / 示例）</a></li>
+        <li><a href="#sec-page">八、专题页面标签</a></li>
+        <li><a href="#sec-form">九、表单标签（完整示例）</a></li>
+        <li><a href="#sec-count">十、统计、条件与数组遍历</a></li>
+        <li><a href="#sec-links">十一、友情链接标签</a></li>
+        <li><a href="#sec-custom">十二、自定义标签</a></li>
+        <li><a href="#sec-url">十三、地址规则与模板文件</a></li>
+        <li><a href="#sec-map">十四、标签 ↔ 后台对照表</a></li>
+        <li><a href="#sec-faq">十五、常见问题</a></li>
+      </ul>
+    </aside>
+
+    <div class="doc-body" id="top">
+      <p class="doc-lead">WZCMS 标签说明 · 写法与完整示例</p>
+      <blockquote>
+        <p>一句话：<strong>后台存内容，模板写标签，前台自动显示。</strong></p>
+        <p>下面每个标签都标了「对应后台哪里」。示例代码可以整段复制到模板文件里，把文字和样式换成自己的即可。</p>
+      </blockquote>
+      <hr>
+
+      <h2 id="sec-basic">一、标签怎么写</h2>
+      <p>标签一共四种写法，认全这四种，后面所有章节都能看懂：</p>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>类型</th><th>写法</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td>单标签</td><td><code>&#123;wzcms:company&#125;</code></td><td>输出一个值，比如公司全称</td></tr>
+          <tr><td>声明标签</td><td><code>&#123;wzcms:set title="…"&#125;</code></td><td>只做设置、不输出内容，用来给当前页定标题和描述</td></tr>
+          <tr><td>块标签</td><td><code>&#123;wzcms:list&#125; … &#123;/wzcms:list&#125;</code></td><td>成对出现，中间的内容会按数据循环或按条件显示</td></tr>
+          <tr><td>字段标签</td><td><code>&#91;list:title&#93;</code></td><td>只能写在块标签里面，取「当前这一条」的某个字段</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>1.1 参数怎么写</h3>
+      <p>块标签可以带参数，三种写法都合法，值里有空格时加引号：</p>
+      <pre class="doc-code"><code>&#123;wzcms:list type=news num=6 cat=hangye&#125;
+&#123;wzcms:list type="news" num="6"&#125;
+&#123;wzcms:list type='news' num='6'&#125;</code></pre>
+      <p>字段标签也支持参数：<code>len=60</code> 截断加省略号，<code>default="…"</code> 空值兜底。</p>
+      <pre class="doc-code"><code>&#91;list:summary len=60&#93;
+&#91;list:image default="/assets/img/placeholder.jpg"&#93;
+&#91;list:i&#93;   序号从 1 开始
+&#91;list:n&#93;   序号从 0 开始
+&#91;list:no&#93;  补零序号：01、02</code></pre>
+
+      <h3>1.2 嵌套与注释</h3>
+      <p>块标签可以嵌套，字段标签永远取<strong>最内层</strong>当前数据。模板里用 HTML 注释即可，注释里的标签不会执行：</p>
+      <pre class="doc-code"><code>&#123;wzcms:list type=case num=3&#125;
+  &#123;wzcms:each field="points"&#125;
+    &#91;item:value&#93;      ← 取当前案例的要点
+  &#123;/wzcms:each&#125;
+  &#91;list:title&#93;        ← 取当前案例的标题
+&#123;/wzcms:list&#125;
+
+&lt;!-- &#123;wzcms:list type=news&#125; 这一行不会执行 --&gt;</code></pre>
+
+      <h3>1.3 公共头尾与页面上下文</h3>
+      <p>每个页面最上面引公共头、最下面引公共尾，就是把 <code>_head.html</code> / <code>_foot.html</code> 的内容粘过来，共享同一份变量：</p>
+      <pre class="doc-code"><code>&#123;wzcms:include file="_head"&#125;
+… 页面内容 …
+&#123;wzcms:include file="_foot"&#125;</code></pre>
+      <p>页面标题、描述默认按「详情页取内容标题 → 栏目页取栏目 SEO / 栏目名 → 其他取站点设置」推导。想给某个页面单独定，在页面<strong>第一行</strong>写 <code>set</code>：</p>
+      <pre class="doc-code"><code>&#123;wzcms:set title="网站建设_企业官网定制 — 某某公司" desc="……" keywords="网站建设,企业官网"&#125;</code></pre>
+      <p>这个模板如果会被多个栏目共用（或本身就是栏目页），加上 <code>fallback="1"</code>：只有栏目没配 SEO 时才用这里的文案，栏目配了就让栏目的说了算。</p>
+      <pre class="doc-code"><code>&#123;wzcms:set title="……" desc="……" keywords="……" fallback="1"&#125;</code></pre>
+      <div class="doc-tip">
+        <p><b>记牢两点：</b>① 前缀固定 <code>wzcms:</code>，花括号 <code>&#123; &#125;</code> 包起来；② 字段用方括号 <code>&#91; &#93;</code>，冒号前面是「哪个块」，后面是「哪个字段」——<code>&#91;list:title&#93;</code> 就是「列表里这一条的标题」。</p>
+      </div>
+
+      <hr>
+      <h2 id="sec-site">二、站点信息标签</h2>
+      <p>最基础的公司信息，改一次全站跟着变。后台位置：<b>站点设置</b>。</p>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>标签（照抄）</th><th>对应后台填写项</th><th>输出什么</th></tr></thead>
+        <tbody>
+          <tr><td><code>&#123;wzcms:sitename&#125;</code></td><td>网站名称</td><td>品牌名，如「WZCMS Demo」</td></tr>
+          <tr><td><code>&#123;wzcms:company&#125;</code></td><td>公司全称</td><td>「你的公司全称」</td></tr>
+          <tr><td><code>&#123;wzcms:slogan&#125;</code></td><td>品牌英文 / 副标题</td><td>「WEIZHAN NETWORK」</td></tr>
+          <tr><td><code>&#123;wzcms:logo&#125;</code></td><td>站点 LOGO</td><td>LOGO 图片地址（只有 URL）</td></tr>
+          <tr><td><code>&#123;wzcms:logo_img&#125;</code></td><td>站点 LOGO</td><td>现成的 <code>&lt;img&gt;</code> 标签</td></tr>
+          <tr><td><code>&#123;wzcms:phone&#125;</code></td><td>联系电话</td><td>纯号码，给 <code>tel:</code> 用</td></tr>
+          <tr><td><code>&#123;wzcms:phone_display&#125;</code></td><td>电话显示格式</td><td>「400-000-1234」带横杠展示</td></tr>
+          <tr><td><code>&#123;wzcms:tel&#125;</code></td><td>联系电话</td><td>可点击的整段电话链接</td></tr>
+          <tr><td><code>&#123;wzcms:email&#125;</code></td><td>商务邮箱</td><td>邮箱地址</td></tr>
+          <tr><td><code>&#123;wzcms:email_link&#125;</code></td><td>商务邮箱</td><td>可点击的邮件链接</td></tr>
+          <tr><td><code>&#123;wzcms:address&#125;</code></td><td>公司地址</td><td>详细地址</td></tr>
+          <tr><td><code>&#123;wzcms:hours&#125;</code></td><td>在线时段</td><td>「工作日 9:00 – 18:00 在线」</td></tr>
+          <tr><td><code>&#123;wzcms:wechat&#125;</code></td><td>微信号</td><td>微信号</td></tr>
+          <tr><td><code>&#123;wzcms:wechat_qr&#125;</code></td><td>微信二维码</td><td>二维码图片地址（只有 URL）</td></tr>
+          <tr><td><code>&#123;wzcms:wechat_qr_img&#125;</code></td><td>微信二维码</td><td>现成的 <code>&lt;img alt="微信二维码"&gt;</code> 标签</td></tr>
+          <tr><td><code>&#123;wzcms:official_qr&#125;</code></td><td>公众号二维码</td><td>二维码图片地址（只有 URL）</td></tr>
+          <tr><td><code>&#123;wzcms:official_qr_img&#125;</code></td><td>公众号二维码</td><td>现成的 <code>&lt;img alt="公众号二维码"&gt;</code> 标签</td></tr>
+          <tr><td><code>&#123;wzcms:icp&#125;</code></td><td>ICP 备案号</td><td>「鲁ICP备…号」</td></tr>
+          <tr><td><code>&#123;wzcms:copyright&#125;</code></td><td>版权信息</td><td>「© 2026 公司名 版权所有」，支持 <code>&#123;year&#125;</code> <code>&#123;company&#125;</code> 占位</td></tr>
+          <tr><td><code>&#123;wzcms:year&#125;</code></td><td>自动</td><td>当前年份</td></tr>
+          <tr><td><code>&#123;wzcms:host&#125;</code></td><td>自动</td><td>带协议的域名，如 https://www.example.com</td></tr>
+          <tr><td><code>&#123;wzcms:url&#125;</code></td><td>自动</td><td>站点根路径（子目录部署时才有值）</td></tr>
+          <tr><td><code>&#123;wzcms:template&#125;</code></td><td>自动</td><td>当前模板包名，如 <code>wzgw</code></td></tr>
+          <tr><td><code>&#123;wzcms:asset src="img/a.png"&#125;</code></td><td>自动</td><td>把相对路径补成可访问的静态资源地址</td></tr>
+        </tbody>
+      </table></div>
+      <p>页脚一行的写法，电话和邮箱会自动变成可点链接：</p>
+      <pre class="doc-code"><code>&lt;p&gt;&#123;wzcms:company&#125;&lt;/p&gt;
+&lt;p&gt;&#123;wzcms:tel&#125; · &#123;wzcms:email_link&#125;&lt;/p&gt;
+&lt;p&gt;&#123;wzcms:address&#125; · &#123;wzcms:hours&#125;&lt;/p&gt;
+&lt;p&gt;&#123;wzcms:icp&#125; &#123;wzcms:copyright&#125;&lt;/p&gt;</code></pre>
+
+      <h3>2.1 二维码（微信 / 公众号）</h3>
+      <p>两个二维码在后台 <b>站点设置 → 基本信息</b> 上传，前台直接用标签输出。没上传时标签输出空字符串，不会留破图。</p>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>标签</th><th>输出</th><th>适合用在哪</th></tr></thead>
+        <tbody>
+          <tr><td><code>&#123;wzcms:wechat_qr_img&#125;</code></td><td><code>&lt;img src="…" alt="微信二维码"&gt;</code></td><td>页脚、联系页、弹窗里直接放图</td></tr>
+          <tr><td><code>&#123;wzcms:official_qr_img&#125;</code></td><td><code>&lt;img src="…" alt="公众号二维码"&gt;</code></td><td>「关注公众号」区块</td></tr>
+          <tr><td><code>&#123;wzcms:wechat_qr&#125;</code></td><td>只有图片地址</td><td>要加 <code>class</code>、<code>loading="lazy"</code> 时自己拼 <code>&lt;img&gt;</code></td></tr>
+          <tr><td><code>&#123;wzcms:official_qr&#125;</code></td><td>只有图片地址</td><td>同上，或用 CSS 背景图</td></tr>
+        </tbody>
+      </table></div>
+      <p>页脚放两个二维码的完整写法（用 <code>&#123;wzcms:if&#125;</code> 判断，没配就不显示那一格）：</p>
+      <pre class="doc-code"><code>&lt;div class="foot-qr"&gt;
+  &#123;wzcms:if wechat_qr&#125;
+  &lt;figure&gt;&#123;wzcms:wechat_qr_img&#125;&lt;figcaption&gt;微信咨询&lt;/figcaption&gt;&lt;/figure&gt;
+  &#123;/wzcms:if&#125;
+  &#123;wzcms:if official_qr&#125;
+  &lt;figure&gt;&#123;wzcms:official_qr_img&#125;&lt;figcaption&gt;关注公众号&lt;/figcaption&gt;&lt;/figure&gt;
+  &#123;/wzcms:if&#125;
+&lt;/div&gt;</code></pre>
+      <div class="doc-tip">
+        <p>二维码图片建议正方形、四周留白，尺寸 400×400 以上，微信里长按才能识别。</p>
+      </div>
+
+      <hr>
+      <h2 id="sec-seo">三、标题与 SEO 标签</h2>
+      <p>浏览器标题、搜索结果摘要、微信分享卡片的信息都在这里。后台位置：<b>站点设置</b> 的 SEO 一栏（单页可用 <code>set</code> 覆盖）。</p>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>标签（照抄）</th><th>输出</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>&#123;wzcms:seo_title&#125;</code></td><td>页面标题</td><td>详情页=内容标题；栏目页=栏目名；其他=后台 SEO 标题</td></tr>
+          <tr><td><code>&#123;wzcms:seo_description&#125;</code></td><td>页面描述</td><td>优先级同上，详情页自动取内容摘要</td></tr>
+          <tr><td><code>&#123;wzcms:keywords&#125;</code></td><td>页面关键词</td><td>给搜索引擎看，网页上不显示</td></tr>
+          <tr><td><code>&#123;wzcms:canonical&#125;</code></td><td>当前页完整网址</td><td>用于 <code>&lt;link rel="canonical"&gt;</code></td></tr>
+          <tr><td><code>&#123;wzcms:breadcrumb&#125;</code></td><td>面包屑 HTML</td><td>自动按「首页 / 栏目 / 当前页」生成，自带样式类</td></tr>
+        </tbody>
+      </table></div>
+      <p>标准 head 写法（放在 <code>_head.html</code> 里，全站共用）：</p>
+      <pre class="doc-code"><code>&lt;title&gt;&#123;wzcms:seo_title&#125;&lt;/title&gt;
+&lt;meta name="description" content="&#123;wzcms:seo_description&#125;"&gt;
+&lt;meta name="keywords" content="&#123;wzcms:keywords&#125;"&gt;
+&lt;link rel="canonical" href="&#123;wzcms:canonical&#125;"&gt;</code></pre>
+
+      <hr>
+      <h2 id="sec-nav">四、导航标签</h2>
+      <p>网页顶部那排菜单。后台位置：<b>导航栏目</b>。加了菜单前台自动多一项，不用改模板。</p>
+      <pre class="doc-code"><code>&lt;ul class="nav"&gt;
+  &#123;wzcms:nav&#125;
+  &lt;li class="&#123;wzcms:if item.active&#125;has-sub&#123;/wzcms:if&#125;"&gt;
+    &lt;a class="nav-link&#91;nav:active&#93;" href="&#91;nav:url&#93;" target="&#91;nav:target&#93;"&gt;&#91;nav:name&#93;&lt;/a&gt;
+
+    &#123;wzcms:if item.children&#125;
+    &lt;div class="nav-sub"&gt;
+      &#123;wzcms:subnav&#125;
+      &lt;a class="nav-sub-link&#91;nav:active&#93;" href="&#91;nav:url&#93;"&gt;&#91;nav:name&#93;&lt;/a&gt;
+      &#123;/wzcms:subnav&#125;
+    &lt;/div&gt;
+    &#123;/wzcms:if&#125;
+  &lt;/li&gt;
+  &#123;/wzcms:nav&#125;
+&lt;/ul&gt;</code></pre>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>字段（照抄）</th><th>对应后台</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>&#91;nav:name&#93;</code></td><td>导航名称</td><td>菜单文字</td></tr>
+          <tr><td><code>&#91;nav:url&#93;</code></td><td>自动生成</td><td>栏目型导航 → <code>/{栏目标识}/</code>；专题 → 专题模板页；仅链接 → 后台填的地址</td></tr>
+          <tr><td><code>&#91;nav:target&#93;</code></td><td>打开方式</td><td><code>_self</code> 当前页 / <code>_blank</code> 新标签页</td></tr>
+          <tr><td><code>&#91;nav:active&#93;</code></td><td>自动判断</td><td>命中当前页输出 <code> is-active</code>（<strong>前面带空格</strong>，可直接拼进 class）</td></tr>
+          <tr><td><code>&#91;nav:active_class&#93;</code></td><td>自动判断</td><td>同上，已去掉空格，适合 <code>class="&#91;nav:active_class&#93;"</code></td></tr>
+          <tr><td><code>&#91;nav:children&#93;</code></td><td>自动统计</td><td>这个向导下的子菜单数量</td></tr>
+          <tr><td><code>&#91;nav:i&#93;</code> / <code>&#91;nav:n&#93;</code></td><td>自动</td><td>序号：1 起 / 0 起</td></tr>
+        </tbody>
+      </table></div>
+      <div class="doc-tip">
+        <p><b>高亮规则：</b>栏目型导航按栏目标识比对，进到某个栏目下的文章，父级菜单依然高亮；同一界面的栏目筛选（如 <code>/hangye/?page=2</code>）只点亮对应子项，父项让位，父子不会同时亮。</p>
+      </div>
+
+      <h3>4.1 不想让某一项出现在某个位置</h3>
+      <p>页脚导航常要排除「首页」（顶部已经有首页入口了）。最省事的做法是给导航标签加 <code>exclude</code> 参数，按名称排除：</p>
+      <pre class="doc-code"><code>&lt;ul&gt;
+  &#123;wzcms:nav exclude="首页"&#125;
+  &lt;li&gt;&lt;a href="&#91;nav:url&#93;"&gt;&#91;nav:name&#93;&lt;/a&gt;&lt;/li&gt;
+  &#123;/wzcms:nav&#125;
+&lt;/ul&gt;</code></pre>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>参数</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>exclude</code></td><td>按导航名称排除，多个用英文逗号隔开：<code>exclude="首页,关于我们"</code></td></tr>
+          <tr><td><code>excludeid</code></td><td>按导航 ID 排除（ID 在后台列表里能看到），多个用逗号隔开</td></tr>
+        </tbody>
+      </table></div>
+      <p>也可以在循环里用条件判断（<b>三种写法都支持</b>，效果一样）：</p>
+      <pre class="doc-code"><code>&#123;wzcms:nav&#125;
+  &#123;wzcms:if [nav:name] != '首页'&#125;
+  &lt;li&gt;&lt;a href="&#91;nav:url&#93;"&gt;&#91;nav:name&#93;&lt;/a&gt;&lt;/li&gt;
+  &#123;/wzcms:if&#125;
+&#123;/wzcms:nav&#125;</code></pre>
+      <div class="doc-tip">
+        <p>条件里左边可以写字段标签 <code>&#91;nav:name&#93;</code>、也可以写 <code>item.name</code>；外面加不加括号、字符串加不加引号都可以：<code>&#123;wzcms:if('[nav:name]' != '首页')&#125;</code> 与 <code>&#123;wzcms:if item.name != 首页&#125;</code> 都能用。<b>但别把整个条件写成一串没有比较符的文本</b>，那样整块会不输出（页脚会变成空白）。</p>
+      </div>
+
+      <hr>
+      <h2 id="sec-cat">五、栏目标签与栏目页</h2>
+      <p>栏目是所有内容的分类。后台位置：<b>导航栏目</b>。每个栏目都有自己的前台地址 <code>/{栏目标识}/</code>。</p>
+      <pre class="doc-code"><code>&lt;div class="filter"&gt;
+  &lt;a class="chip" href="/news.html"&gt;全部&lt;/a&gt;
+  &#123;wzcms:catlist type=news&#125;
+  &lt;a class="chip&#91;cat:active&#93;" href="&#91;cat:url&#93;"&gt;&#91;cat:name&#93; &lt;em&gt;&#91;cat:count&#93;&lt;/em&gt;&lt;/a&gt;
+  &#123;/wzcms:catlist&#125;
+&lt;/div&gt;</code></pre>
+      <div class="doc-tip">
+        <p><code>type</code> 填内容模型：<code>news</code> 资讯 / <code>case</code> 案例 / <code>product</code> 产品 / 自建模型标识。填 <code>all</code> 则列出<b>全部</b>栏目（不限模型），条目数按各栏目自己的模型统计——首页做「栏目导航」时用它最省事。</p>
+      </div>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>字段（照抄）</th><th>对应后台</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>&#91;cat:id&#93;</code></td><td>栏目 ID</td><td>前端筛选按钮的 <code>data-cat-filter</code> 用它</td></tr>
+          <tr><td><code>&#91;cat:name&#93;</code></td><td>栏目名称</td><td>如「行业资讯」「客户案例」</td></tr>
+          <tr><td><code>&#91;cat:slug&#93;</code></td><td>英文标识</td><td>决定地址，如 <code>hangye</code></td></tr>
+          <tr><td><code>&#91;cat:url&#93;</code></td><td>自动生成</td><td>栏目地址 <code>/hangye/</code>；专题栏目指向它的模板页</td></tr>
+          <tr><td><code>&#91;cat:count&#93;</code></td><td>自动统计</td><td>该栏目下已发布内容条数</td></tr>
+          <tr><td><code>&#91;cat:desc&#93;</code></td><td>栏目描述</td><td>栏目简介</td></tr>
+          <tr><td><code>&#91;cat:level&#93;</code> / <code>&#91;cat:path&#93;</code></td><td>自动</td><td>层级深度 / 上级栏目名，如「案例样板」</td></tr>
+          <tr><td><code>&#91;cat:listTemplate&#93;</code></td><td>列表页模板</td><td>空表示跟随内容模型默认模板</td></tr>
+          <tr><td><code>&#91;cat:detailTemplate&#93;</code></td><td>详情页模板</td><td>空表示跟随内容模型默认模板</td></tr>
+          <tr><td><code>&#91;cat:seo_title&#93;</code></td><td>栏目 SEO 标题</td><td>没配就是空，建议用 <code>&#91;cat:name&#93;</code> 兜底</td></tr>
+          <tr><td><code>&#91;cat:seo_description&#93;</code></td><td>栏目 SEO 描述</td><td>没配就是空</td></tr>
+          <tr><td><code>&#91;cat:seo_keywords&#93;</code></td><td>栏目 SEO 关键词</td><td>没配就是空</td></tr>
+          <tr><td><code>&#91;cat:active&#93;</code> / <code>&#91;cat:active_class&#93;</code></td><td>自动判断</td><td>命中当前栏目时输出 <code> is-active</code> / <code>is-active</code></td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>5.1 栏目页用哪个模板</h3>
+      <p>访问 <code>/{栏目标识}/</code> 时，系统按下面的顺序挑模板，第一个存在的就用它：</p>
+      <ol>
+        <li>该栏目在后台选的「<b>列表页模板</b>」；</li>
+        <li>该内容模型的默认列表模板：资讯 <code>news.html</code>、案例 <code>cases.html</code>、产品 <code>products.html</code>；</li>
+        <li>自定义模型：<code>{模型标识}.html</code>；</li>
+        <li>通用兜底的 <code>list.html</code>（模板包自带，所有自建模型共用）。</li>
+      </ol>
+      <p>详情页同理：先看栏目选的「<b>详情页模板</b>」，再按模型找 <code>news-detail.html</code> / <code>case-detail.html</code> / <code>{模型标识}-detail.html</code>，最后兜底 <code>content-detail.html</code>。</p>
+
+      <h3>5.2 两种筛选写法</h3>
+      <p><b>链接式</b>（服务端筛选，SEO 友好，列表页推荐）：</p>
+      <pre class="doc-code"><code>&#123;wzcms:catlist type=news&#125;
+&lt;a class="tab&#91;cat:active&#93;" href="&#91;cat:url&#93;"&gt;&#91;cat:name&#93;&lt;/a&gt;
+&#123;/wzcms:catlist&#125;</code></pre>
+      <p><b>按钮式</b>（前端筛选、不刷新，适合「一次全部展示 + 过滤」的方案库页面）：</p>
+      <pre class="doc-code"><code>&lt;button class="tab is-active" type="button" data-cat-filter="all"&gt;全部&lt;/button&gt;
+&#123;wzcms:catlist type=case&#125;
+&lt;button class="tab" type="button" data-cat-filter="&#91;cat:id&#93;"&gt;&#91;cat:name&#93;&lt;/button&gt;
+&#123;/wzcms:catlist&#125;
+
+&lt;div data-filter-items&gt;
+  &lt;article data-cat="brand"&gt;…&lt;/article&gt;
+  &lt;article data-cat="shop"&gt;…&lt;/article&gt;
+&lt;/div&gt;</code></pre>
+      <p>按钮式靠 <code>/assets/js/main.js</code> 里的 <code>data-cat-filter</code> / <code>data-filter-items</code> 生效，条目上的 <code>data-cat</code> 要和 <code>&#91;cat:id&#93;</code> 的值一致。</p>
+
+      <h3>5.3 每个栏目单独的 SEO</h3>
+      <p>后台 <b>导航栏目 → 编辑</b> 里，绑了内容模型的栏目会多出一块「<b>栏目 SEO</b>」，可以给这个栏目单独写标题、描述、关键词。专题栏目（<code>about.html</code>、<code>contact.html</code> 这类）同样有。</p>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>标签（照抄）</th><th>输出</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>&#123;wzcms:title&#125;</code></td><td>当前栏目 SEO 标题</td><td>没配就依次回退：模板静态文案 → 栏目名 → 站点默认标题</td></tr>
+          <tr><td><code>&#123;wzcms:seo_description&#125;</code></td><td>当前栏目 SEO 描述</td><td>没配就回退模板静态文案 → 栏目简介</td></tr>
+          <tr><td><code>&#123;wzcms:keywords&#125;</code></td><td>当前栏目 SEO 关键词</td><td>没配就回退模板静态文案</td></tr>
+          <tr><td><code>&#123;wzcms:cat_name&#125;</code></td><td>栏目名</td><td>H1、面包屑用，永远不受 SEO 影响</td></tr>
+          <tr><td><code>&#123;wzcms:cat_desc&#125;</code></td><td>栏目简介</td><td>后台「栏目简介」原文</td></tr>
+          <tr><td><code>&#123;wzcms:cat_seo_title&#125;</code> 等</td><td>SEO 原值</td><td>没配就是空，可配合 <code>&#123;wzcms:if&#125;</code> 判断</td></tr>
+        </tbody>
+      </table></div>
+      <p>页头直接照抄这四行，栏目页会自动带上各自配置的 SEO，没配的栏目沿用模板里写的默认文案：</p>
+      <pre class="doc-code"><code>&lt;title&gt;&#123;wzcms:title&#125;&lt;/title&gt;
+&lt;meta name="description" content="&#123;wzcms:seo_description&#125;"&gt;
+&lt;meta name="keywords" content="&#123;wzcms:keywords&#125;"&gt;</code></pre>
+      <div class="doc-tip">
+        <p>模板里写 <code>&#123;wzcms:set title="…" fallback="1"&#125;</code> 时，静态文案只在栏目没配 SEO 时生效。带 <code>fallback="1"</code> 是关键：不带的话静态文案会盖掉栏目配置。</p>
+      </div>
+
+      <h3>5.4 每条内容单独的 SEO</h3>
+      <p>栏目 SEO 管的是栏目页，详情页有自己的一套：<b>案例管理 / 资讯管理 / 产品管理 / 自建内容模块</b>里点「编辑」，编辑页顶部有两个页签——<b>基本内容</b> 和 <b>高级管理</b>。切到「高级管理」就能填这条内容自己的 <b>SEO 标题 / SEO 描述 / SEO 关键词</b>，留空的项自动用默认值，不用逐条都填。</p>
+      <p>四种内容模型（文章、案例、产品、自建模型）规则完全一致，配完保存即可，前台详情页立刻生效。</p>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>没配 SEO 时的回退</th><th>用哪一项</th></tr></thead>
+        <tbody>
+          <tr><td>SEO 标题</td><td>内容标题（<code>&#91;detail:title&#93;</code>）</td></tr>
+          <tr><td>SEO 描述</td><td>卡片摘要</td></tr>
+          <tr><td>SEO 关键词</td><td>内容标签（案例取行业标签，文章取标签）</td></tr>
+        </tbody>
+      </table></div>
+      <p>页头什么都不用改，下面这几行在文章页会自动带上该篇配置的 SEO：</p>
+      <pre class="doc-code"><code>&lt;title&gt;&#123;wzcms:title&#125;&lt;/title&gt;
+&lt;meta name="description" content="&#123;wzcms:seo_description&#125;"&gt;
+&lt;meta name="keywords" content="&#123;wzcms:keywords&#125;"&gt;</code></pre>
+      <p>如果模板里要单独取原值（比如做条件判断或输出到别处），用带前缀的字段，没配就是空串：</p>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>标签</th><th>输出</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>&#91;detail:seo_title&#93;</code></td><td>内容 SEO 标题原文</td><td>没配为空，可在 <code>&#123;wzcms:if&#125;</code> 里判断</td></tr>
+          <tr><td><code>&#91;detail:seo_description&#93;</code></td><td>内容 SEO 描述原文</td><td>同上</td></tr>
+          <tr><td><code>&#91;detail:seo_keywords&#93;</code></td><td>内容 SEO 关键词原文</td><td>同上</td></tr>
+        </tbody>
+      </table></div>
+      <div class="doc-tip">
+        <p>H1、面包屑、正文大标题仍然用 <code>&#91;detail:title&#93;</code>，配了 SEO 标题也不会把页面标题改掉。</p>
+      </div>
+
+      <h3>5.5 当前栏目通用字段（多个栏目共用一个模板）</h3>
+      <p>几个栏目共用同一个列表页或详情页模板时，模板要能认出「现在渲染的是哪个栏目」——用它输出栏目名、栏目地址、栏目简介、栏目 SEO。<b>这些字段页面任何位置都能用</b>，不用写在列表循环里。</p>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>字段（照抄）</th><th>对应标签</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>&#91;curcat:name&#93;</code></td><td><code>&#123;wzcms:cat_name&#125;</code></td><td>当前栏目名称，如「客户案例」</td></tr>
+          <tr><td><code>&#91;curcat:id&#93;</code></td><td><code>&#123;wzcms:cat_id&#125;</code></td><td>当前栏目 ID，列表的 <code>cat</code> 参数可以用它</td></tr>
+          <tr><td><code>&#91;curcat:slug&#93;</code></td><td><code>&#123;wzcms:cat_slug&#125;</code></td><td>栏目标识，就是地址 <code>/{标识}/</code> 里那段</td></tr>
+          <tr><td><code>&#91;curcat:url&#93;</code></td><td><code>&#123;wzcms:cat_url&#125;</code></td><td>当前栏目地址 <code>/hangye/</code></td></tr>
+          <tr><td><code>&#91;curcat:desc&#93;</code></td><td><code>&#123;wzcms:cat_desc&#125;</code></td><td>栏目简介（后台「栏目简介」）</td></tr>
+          <tr><td><code>&#91;curcat:count&#93;</code></td><td><code>&#123;wzcms:cat_count&#125;</code></td><td>该栏目下已发布内容条数</td></tr>
+          <tr><td><code>&#91;curcat:model&#93;</code></td><td><code>&#123;wzcms:cat_model&#125;</code></td><td>栏目绑定的内容模型：<code>news</code> / <code>case</code> / <code>product</code> / 自建模型标识</td></tr>
+          <tr><td><code>&#91;curcat:parent&#93;</code></td><td><code>&#123;wzcms:cat_parent&#125;</code></td><td>上级栏目 ID</td></tr>
+          <tr><td><code>&#91;curcat:list_template&#93;</code></td><td><code>&#123;wzcms:cat_list_template&#125;</code></td><td>栏目指定的列表页模板名</td></tr>
+          <tr><td><code>&#91;curcat:detail_template&#93;</code></td><td><code>&#123;wzcms:cat_detail_template&#125;</code></td><td>栏目指定的详情页模板名</td></tr>
+          <tr><td><code>&#91;curcat:seo_title&#93;</code></td><td><code>&#123;wzcms:cat_seo_title&#125;</code></td><td>栏目自己配的 SEO 标题，没配为空</td></tr>
+          <tr><td><code>&#91;curcat:seo_description&#93;</code></td><td><code>&#123;wzcms:cat_seo_description&#125;</code></td><td>栏目自己配的 SEO 描述，没配为空</td></tr>
+          <tr><td><code>&#91;curcat:seo_keywords&#93;</code></td><td><code>&#123;wzcms:cat_seo_keywords&#125;</code></td><td>栏目自己配的 SEO 关键词，没配为空</td></tr>
+          <tr><td><code>&#91;curcat:title&#93;</code> / <code>&#91;curcat:custom_title&#93;</code></td><td><code>&#123;wzcms:cat_title&#125;</code> / <code>&#123;wzcms:cat_custom_title&#125;</code></td><td>栏目自定义标题（后台「导航栏目 → 编辑 → 栏目文案」）。没填时 <code>curcat:title</code> 与 <code>cat_title</code> 回退栏目名</td></tr>
+          <tr><td><code>&#91;curcat:custom_desc&#93;</code></td><td><code>&#123;wzcms:cat_custom_desc&#125;</code></td><td>栏目自定义描述（同上后台位置），没配为空</td></tr>
+        </tbody>
+      </table></div>
+      <p>两种写法等价，字段形式能塞进 HTML 属性里，标签形式更适合整段输出：</p>
+      <pre class="doc-code"><code>&lt;!-- 字段形式 --&gt;
+&lt;h1&gt;&#91;curcat:name&#93;&lt;/h1&gt;
+&lt;a href="&#91;curcat:url&#93;"&gt;更多&#91;curcat:name&#93; →&lt;/a&gt;
+
+&lt;!-- 标签形式 --&gt;
+&lt;h1&gt;&#123;wzcms:cat_name&#125;&lt;/h1&gt;
+&lt;a href="&#123;wzcms:cat_url&#125;"&gt;更多&#123;wzcms:cat_name&#125; →&lt;/a&gt;</code></pre>
+      <p>在列表 / 详情循环<b>里面</b>想取当前栏目，写成 <code>&#91;list:curcat_name&#93;</code>、<code>&#91;detail:curcat_name&#93;</code>（字段名是 <code>curcat_</code> 加字段名，其余同理）：</p>
+      <pre class="doc-code"><code>&#123;wzcms:list type=news num=6&#125;
+  &lt;article&gt;
+    &lt;h3&gt;&lt;a href="&#91;list:url&#93;"&gt;&#91;list:title&#93;&lt;/a&gt;&lt;/h3&gt;
+    &lt;p&gt;栏目：&#91;list:curcat_name&#93; · 所属栏目：&#91;list:catname&#93;&lt;/p&gt;
+  &lt;/article&gt;
+&#123;/wzcms:list&#125;</code></pre>
+      <div class="doc-tip">
+        <p><b>「当前栏目」和「内容所属栏目」是两回事：</b><code>&#91;curcat:*&#93;</code> 指页面正在渲染的栏目（栏目页就是它自己，详情页是这条内容所属的栏目）；<code>&#91;list:cat&#93;</code> / <code>&#91;list:catname&#93;</code> / <code>&#91;list:catslug&#93;</code> / <code>&#91;list:caturl&#93;</code> 指<b>这一条内容</b>自己的栏目。首页推荐位这种「跨栏目取数」的地方，两者会不一样。</p>
+      </div>
+      <p>列表的 <code>cat</code> 参数现在<b>栏目 ID 和栏目标识都认</b>，所以共用模板里可以直接复用当前栏目：</p>
+      <pre class="doc-code"><code>&#123;wzcms:list type=news cat="&#91;curcat:slug&#93;" num=4&#125;
+  &lt;a href="&#91;list:url&#93;"&gt;&#91;list:title&#93;&lt;/a&gt;
+&#123;/wzcms:list&#125;</code></pre>
+      <div class="doc-tip">
+        <p><b>栏目文案和 SEO 是两回事：</b>后台「导航栏目 → 编辑」里有两块——「<b>栏目文案</b>」的标题与描述只给前台正文用（就是上表的 <code>curcat:title</code> / <code>curcat:custom_desc</code>），「<b>栏目 SEO</b>」三项只影响页头的 <code>&lt;title&gt;</code>、描述与关键词，互不干扰。</p>
+      </div>
+
+      <hr>
+      <h2 id="sec-list">六、内容列表标签（完整示例）</h2>
+      <p>资讯、案例、产品、自建模型都是「一页显示很多条」，统一用 <code>&#123;wzcms:list&#125;</code> 循环。后台位置：<b>资讯管理</b> / <b>案例管理</b> / <b>产品管理</b> / 左侧自建的「内容」菜单。</p>
+
+      <h3>6.1 参数</h3>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>参数</th><th>默认</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>type</code></td><td>跟随当前栏目</td><td><code>news</code> 资讯 / <code>case</code> 案例 / <code>product</code> 产品 / 自定义模型标识（如 <code>serve</code>）。<b>不写就自动用当前栏目的内容模型</b>，所以一个列表模板能通用给任意栏目</td></tr>
+          <tr><td><code>num</code></td><td><code>10</code></td><td>显示几条，最大 100</td></tr>
+          <tr><td><code>cat</code></td><td>空</td><td>按栏目筛选：填<b>栏目 ID</b>（如 <code>cat=hangye</code>）或<b>栏目标识</b>（如 <code>cat=ccde03</code>）都行；<code>all</code> 表示不限</td></tr>
+          <tr><td><code>order</code></td><td><code>date</code></td><td><code>date</code> 最新 / <code>sort</code> 后台排序 / <code>rand</code> 随机 / <code>hot</code> 后台排序优先</td></tr>
+          <tr><td><code>keyword</code></td><td>空</td><td>标题或摘要模糊匹配</td></tr>
+          <tr><td><code>featured</code></td><td>空</td><td><code>featured=1</code> 只取后台勾了「推荐」的内容</td></tr>
+          <tr><td><code>paged</code></td><td>空</td><td><code>paged=1</code> 开启分页，配合 <code>&#123;wzcms:pager&#125;</code></td></tr>
+          <tr><td><code>page</code></td><td>读地址栏</td><td>指定页码，一般不用写，系统自动读 <code>?page=</code></td></tr>
+        </tbody>
+      </table></div>
+      <div class="doc-tip">
+        <p><b>不写 <code>type</code> 与 <code>cat</code> 都会自动跟随当前页面：</b><code>type</code> 用当前栏目的内容模型（资讯栏目出资讯、案例栏目出案例、自建模型栏目出它自己的内容），<code>cat</code> 只取本栏目的内容；资讯列表页则读地址栏的 <code>?cat=</code>，详情页取这条内容所属栏目。所以一个列表模板能被所有栏目共用，不用给每个栏目写一份。</p>
+      </div>
+
+      <h3>6.2 可用字段</h3>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>字段（照抄）</th><th>对应后台</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>&#91;list:title&#93;</code></td><td>标题</td><td>卡片标题</td></tr>
+          <tr><td><code>&#91;list:url&#93;</code></td><td>自动生成</td><td>详情地址 <code>/{栏目标识}/{文章ID}</code>，如 <code>/hangye/1</code></td></tr>
+          <tr><td><code>&#91;list:image&#93;</code></td><td>封面图</td><td>无图时为空，用 <code>&#123;wzcms:if item.image&#125;</code> 判断</td></tr>
+          <tr><td><code>&#91;list:summary&#93;</code></td><td>摘要</td><td>卡片下面那行简介，可加 <code>len=60</code></td></tr>
+          <tr><td><code>&#91;list:intro&#93;</code></td><td>导语</td><td>案例常用</td></tr>
+          <tr><td><code>&#91;list:date&#93;</code></td><td>发布日期</td><td>格式 <code>2026-11-18</code></td></tr>
+          <tr><td><code>&#91;list:cat&#93;</code></td><td>所属栏目 ID</td><td>前端筛选、锚点定位用</td></tr>
+          <tr><td><code>&#91;list:catname&#93;</code></td><td>所属栏目名</td><td>像「行业资讯」这样的文字</td></tr>
+          <tr><td><code>&#91;list:catslug&#93;</code> / <code>&#91;list:caturl&#93;</code></td><td>所属栏目标识 / 链接</td><td>如 <code>ccde03</code> 与 <code>/ccde03/</code>，做「返回该栏目」链接用</td></tr>
+          <tr><td><code>&#91;list:curcat_name&#93;</code></td><td>当前栏目</td><td>页面正在渲染的栏目名，共用模板时用它区分（见 5.5）</td></tr>
+          <tr><td><code>&#91;list:tag&#93;</code></td><td>标签</td><td>案例的行业标签，如「制造业」</td></tr>
+          <tr><td><code>&#91;list:type&#93;</code></td><td>类型文字</td><td>案例里写「企业官网」「盲盒系统」这类</td></tr>
+          <tr><td><code>&#91;list:mono&#93;</code></td><td>封面色块文字</td><td>无图时封面上显示的英文代号</td></tr>
+          <tr><td><code>&#91;list:cover&#93;</code></td><td>封面色</td><td>无图时的渐变底色类名 <code>cv-1</code>…<code>cv-6</code></td></tr>
+          <tr><td><code>&#91;list:price&#93;</code> / <code>&#91;list:unit&#93;</code></td><td>价格 / 单位</td><td>产品与自建模型才有</td></tr>
+          <tr><td><code>&#91;list:points&#93;</code> / <code>&#91;list:tags&#93;</code></td><td>要点 / 标签组</td><td>直接输出会拼成「A、B、C」，要逐条渲染用 <code>&#123;wzcms:each&#125;</code></td></tr>
+          <tr><td><code>&#91;list:content&#93;</code></td><td>正文</td><td>列表页慎用，体积大</td></tr>
+          <tr><td><code>&#91;list:id&#93;</code> / <code>&#91;list:featured&#93;</code></td><td>内部 ID / 是否推荐</td><td>调试或做条件判断时用</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>6.3 完整示例：资讯列表页（筛选 + 卡片 + 分页）</h3>
+      <p>下面这一整段就是 <code>news.html</code> 的主体，复制过去换成自己的样式类即可。它做了三件事：顶部按栏目筛选、中间 3 列卡片、底部分页。</p>
+      <pre class="doc-code"><code>&lt;section class="section"&gt;
+  &lt;div class="wrap"&gt;
+
+    &lt;!-- ① 栏目筛选：全部 + 每个栏目（带条数） --&gt;
+    &lt;div class="filter-bar"&gt;
+      &lt;a class="chip" href="/news.html"&gt;全部&lt;/a&gt;
+      &#123;wzcms:catlist type=news&#125;
+      &lt;a class="chip&#91;cat:active&#93;" href="&#91;cat:url&#93;"&gt;&#91;cat:name&#93;
+        &lt;em&gt;&#91;cat:count&#93;&lt;/em&gt;
+      &lt;/a&gt;
+      &#123;/wzcms:catlist&#125;
+    &lt;/div&gt;
+
+    &lt;!-- ② 列表：每页 9 条，不写 cat，自动按当前栏目/地址栏筛选 --&gt;
+    &lt;div class="news-grid"&gt;
+      &#123;wzcms:list type=news paged=1 num=9 order=date&#125;
+      &lt;article class="post"&gt;
+        &lt;a class="post-cover" href="&#91;list:url&#93;"&gt;
+          &#123;wzcms:if item.image&#125;
+          &lt;img src="&#91;list:image&#93;" alt="&#91;list:title&#93;" loading="lazy"&gt;
+          &#123;else&#125;
+          &lt;div class="post-cover-plain &#91;list:cover&#93;"&gt;&lt;span&gt;&#91;list:mono&#93;&lt;/span&gt;&lt;/div&gt;
+          &#123;/wzcms:if&#125;
+          &lt;i&gt;&#91;list:catname&#93;&lt;/i&gt;
+        &lt;/a&gt;
+        &lt;div class="post-body"&gt;
+          &lt;span class="post-date"&gt;&#91;list:date&#93;&lt;/span&gt;
+          &lt;h3&gt;&lt;a href="&#91;list:url&#93;"&gt;&#91;list:title&#93;&lt;/a&gt;&lt;/h3&gt;
+          &lt;p&gt;&#91;list:summary len=70&#93;&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+      &#123;/wzcms:list&#125;
+    &lt;/div&gt;
+
+    &lt;!-- ③ 分页：必须写在 list 之后 --&gt;
+    &lt;div class="pager-wrap"&gt;&#123;wzcms:pager&#125;&lt;/div&gt;
+
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+      <p>分页要点：</p>
+      <ul>
+        <li><code>paged=1</code> 开启分页，<code>num</code> 就是每页条数；</li>
+        <li><code>&#123;wzcms:pager&#125;</code> 必须写在<strong>这次列表之后</strong>，它读的是「最近一次列表」的分页信息；</li>
+        <li>只有一页时自动不显示，不用写判断；</li>
+        <li>翻页地址自动生成：栏目标识页是 <code>/hangye/?page=2</code>，资讯列表页是 <code>/news.html?page=2</code>，带栏目时自动保留 <code>&amp;cat=</code>。</li>
+      </ul>
+
+      <h3>6.4 完整示例：首页案例推荐位（有图 / 无图两种封面）</h3>
+      <p>首页只取 3 条「推荐」案例，有封面图就出图，没有就用渐变色块 + 英文代号兜底，不会出现破图：</p>
+      <pre class="doc-code"><code>&lt;div class="case-grid"&gt;
+  &#123;wzcms:list type=case featured=1 num=3 order=sort&#125;
+  &lt;a class="case" href="&#91;list:url&#93;"&gt;
+    &#123;wzcms:if item.image&#125;
+    &lt;div class="case-cover has-img"&gt;
+      &lt;img src="&#91;list:image&#93;" alt="&#91;list:title&#93;" loading="lazy"&gt;
+      &lt;span class="tag"&gt;&#91;list:tag&#93;&lt;/span&gt;
+    &lt;/div&gt;
+    &#123;else&#125;
+    &lt;div class="case-cover &#91;list:cover&#93;"&gt;
+      &lt;span class="tag"&gt;&#91;list:tag&#93;&lt;/span&gt;
+      &lt;span class="mono"&gt;&#91;list:mono&#93;&lt;/span&gt;
+    &lt;/div&gt;
+    &#123;/wzcms:if&#125;
+
+    &lt;div class="case-body"&gt;
+      &lt;div class="case-meta"&gt;&lt;span&gt;&#91;list:type&#93;&lt;/span&gt;&lt;span&gt;&#91;list:date&#93;&lt;/span&gt;&lt;/div&gt;
+      &lt;h3&gt;&#91;list:title&#93;&lt;/h3&gt;
+      &lt;p&gt;&#91;list:summary len=64&#93;&lt;/p&gt;
+      &lt;span class="case-foot"&gt;查看案例详情&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/a&gt;
+  &#123;/wzcms:list&#125;
+&lt;/div&gt;</code></pre>
+
+      <h3>6.5 完整示例：案例栏目页（只出本栏目 + 分页）</h3>
+      <p>栏目页 <code>/ccde03/</code> 用同一个 <code>cases.html</code> 渲染，模板里<strong>不用写 cat</strong>，系统已经知道是哪个栏目：</p>
+      <pre class="doc-code"><code>&#123;wzcms:list type=case paged=1 num=9&#125;
+  &lt;article class="case-row"&gt;
+    &lt;h3&gt;&lt;a href="&#91;list:url&#93;"&gt;&#91;list:title&#93;&lt;/a&gt;&lt;/h3&gt;
+    &lt;p&gt;&#91;list:summary len=80&#93;&lt;/p&gt;
+    &lt;span&gt;&#91;list:catname&#93; · &#91;list:date&#93;&lt;/span&gt;
+    &#123;wzcms:each field="points"&#125;
+    &lt;em&gt;&#91;item:value&#93;&lt;/em&gt;
+    &#123;/wzcms:each&#125;
+  &lt;/article&gt;
+&#123;/wzcms:list&#125; 
+
+&#123;wzcms:pager&#125;</code></pre>
+
+      <h3>6.6 完整示例：产品列表与自建模型</h3>
+      <p>产品把 <code>type</code> 换成 <code>product</code>，多出价格和单位；自建模型把 <code>type</code> 换成你建模型时填的英文标识：</p>
+      <pre class="doc-code"><code>&lt;!-- 产品 --&gt;
+&#123;wzcms:list type=product num=6 order=sort&#125;
+  &lt;div class="p-card"&gt;
+    &lt;img src="&#91;list:image&#93;" alt="&#91;list:title&#93;" loading="lazy"&gt;
+    &lt;h3&gt;&#91;list:title&#93;&lt;/h3&gt;
+    &lt;p&gt;&#91;list:summary len=50&#93;&lt;/p&gt;
+    &lt;span class="price"&gt;&#91;list:price&#93;&#91;list:unit&#93;&lt;/span&gt;
+    &lt;span class="mono"&gt;&#91;list:mono&#93;&lt;/span&gt;
+    &lt;a href="&#91;list:url&#93;"&gt;查看详情&lt;/a&gt;
+  &lt;/div&gt;
+&#123;/wzcms:list&#125;
+
+&lt;!-- 自建内容模型：type 填模型标识 --&gt;
+&#123;wzcms:list type=serve num=6&#125;
+  &lt;a class="serve" href="&#91;list:url&#93;"&gt;
+    &lt;h3&gt;&#91;list:title&#93;&lt;/h3&gt;
+    &lt;p&gt;&#91;list:summary len=60&#93;&lt;/p&gt;
+  &lt;/a&gt;
+&#123;/wzcms:list&#125;</code></pre>
+
+      <h3>6.7 完整示例：固定取某个栏目 / 随机推荐</h3>
+      <p>首页想要「行业资讯最新 4 条」这种跨页面的固定取数，把栏目写死就可以（不加 <code>paged</code> 就不分页）：</p>
+      <pre class="doc-code"><code>&lt;!-- 固定取「行业资讯」栏目最新 4 条 --&gt;
+&#123;wzcms:list type=news cat=hangye num=4 order=date&#125;
+  &lt;a class="mini-post" href="&#91;list:url&#93;"&gt;
+    &lt;span&gt;&#91;list:date&#93;&lt;/span&gt;
+    &lt;h4&gt;&#91;list:title&#93;&lt;/h4&gt;
+  &lt;/a&gt;
+&#123;/wzcms:list&#125;
+
+&lt;!-- 随机取 3 条案例，做「随便看看」 --&gt;
+&#123;wzcms:list type=case num=3 order=rand&#125;
+  &lt;a href="&#91;list:url&#93;"&gt;&#91;list:title&#93;&lt;/a&gt;
+&#123;/wzcms:list&#125;</code></pre>
+      <div class="doc-tip">
+        <p><code>cat</code> 填的是<b>栏目 ID</b>（后台栏目列表里那一行的 ID，如 <code>hangye</code>、<code>cat-c574c6c1</code>），不是中文栏目名，也不是英文标识；<b>英文标识（<code>ccde03</code> 这类）也认</b>，两种都能用，拿不准就先用 <code>&#123;wzcms:catlist&#125;</code> 打出 <code>&#91;cat:id&#93;</code> 和 <code>&#91;cat:slug&#93;</code> 看一眼。<code>order=rand</code> 每次刷新顺序都会变，只适合「随便看看」的位置，需要稳定排序的列表请用 <code>date</code> 或 <code>sort</code>。</p>
+      </div>
+
+      <hr>
+      <h2 id="sec-detail">七、详情页标签</h2>
+      <p>点开一条内容后的页面，用 <code>&#123;wzcms:detail&#125;</code> 包住整段，里面的字段一律写 <code>&#91;detail:xxx&#93;</code>。地址统一是 <code>/{栏目标识}/{文章编号}</code>，例如 <code>/hangye/1</code>、<code>/ccde03/13</code>。</p>
+
+      <h3>7.1 参数</h3>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>参数</th><th>默认</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>type</code></td><td>按当前页面自动识别</td><td><code>news</code> 资讯 / <code>case</code> 案例 / <code>product</code> 产品 / 自建模型标识。详情页不用写</td></tr>
+          <tr><td><code>id</code></td><td>按当前页面自动识别</td><td>内容的<b>主键 ID</b>（后台编辑页地址里那串，如 <code>ai-search</code>），<b>不是</b>前台地址里的数字编号。只在别的页面取某一条时才写</td></tr>
+        </tbody>
+      </table></div>
+      <p>绝大多数情况直接写 <code>&#123;wzcms:detail&#125;</code> 就行——系统已经知道当前是哪一条。只有想在首页、列表页里单独取某一条（比如「置顶推荐」）才带参数：</p>
+      <pre class="doc-code"><code>&#123;wzcms:detail type=news id=ai-search&#125;
+  &lt;h3&gt;&#91;detail:title&#93;&lt;/h3&gt;
+  &lt;p&gt;&#91;detail:summary len=80&#93;&lt;/p&gt;
+&#123;/wzcms:detail&#125;</code></pre>
+      <div class="doc-tip">
+        <p><code>id</code> 与前台地址里的数字不是一回事：地址 <code>/hangye/1</code> 里的 <code>1</code> 是「文章编号」，全局唯一、自动分配；<code>id=</code> 要填的是后台那条内容的内部 ID，在编辑页地址 <code>#/news/edit/ai-search</code> 的最后一段。写错 ID 整块会渲染成空白，不会报错。</p>
+      </div>
+
+      <h3>7.2 可用字段</h3>
+      <p>下表所有字段都能用，前缀写 <code>detail</code>；字段名不区分大小写，且都支持 <code>len=60</code>（截断加省略号）和 <code>default="暂无"</code>（空值兜底）。</p>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>字段（照抄）</th><th>对应后台</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>&#91;detail:title&#93;</code></td><td>标题</td><td>页面大标题，直接放 <code>&lt;h1&gt;</code> 里</td></tr>
+          <tr><td><code>&#91;detail:content&#93;</code></td><td>正文</td><td>富文本正文，<b>已做安全清洗</b>，原样输出，不要再转义</td></tr>
+          <tr><td><code>&#91;detail:summary&#93;</code></td><td>卡片摘要</td><td>标题下面那行简介，可加 <code>len=80</code></td></tr>
+          <tr><td><code>&#91;detail:intro&#93;</code></td><td>详情简介 / 导语</td><td>正文前面的引导段，案例、产品常用</td></tr>
+          <tr><td><code>&#91;detail:date&#93;</code></td><td>发布日期</td><td>格式 <code>2026-11-18</code></td></tr>
+          <tr><td><code>&#91;detail:image&#93;</code></td><td>封面图</td><td>没上传时为空，用 <code>&#123;wzcms:if item.image&#125;</code> 判断后再输出</td></tr>
+          <tr><td><code>&#91;detail:cover&#93;</code></td><td>封面色</td><td>无图时用的渐变底色类名 <code>cv-1</code>…<code>cv-6</code></td></tr>
+          <tr><td><code>&#91;detail:mono&#93;</code></td><td>封面色块文字</td><td>无图时封面上显示的英文代号</td></tr>
+          <tr><td><code>&#91;detail:cat&#93;</code></td><td>所属栏目 ID</td><td>做「返回该栏目」链接或锚点定位时用</td></tr>
+          <tr><td><code>&#91;detail:catname&#93;</code></td><td>所属栏目名</td><td>像「行业资讯」这样的文字</td></tr>
+          <tr><td><code>&#91;detail:catslug&#93;</code> / <code>&#91;detail:caturl&#93;</code></td><td>所属栏目标识 / 链接</td><td>如 <code>hangye</code> 与 <code>/hangye/</code></td></tr>
+          <tr><td><code>&#91;detail:curcat_name&#93;</code></td><td>当前栏目</td><td>这条内容所属的栏目；共用详情模板时用它输出栏目名、地址（见 5.5）</td></tr>
+          <tr><td><code>&#91;detail:tag&#93;</code></td><td>标签</td><td>案例的行业标签，如「制造业」</td></tr>
+          <tr><td><code>&#91;detail:type&#93;</code></td><td>类型文字</td><td>案例里写「企业官网」「盲盒系统」这类</td></tr>
+          <tr><td><code>&#91;detail:price&#93;</code> / <code>&#91;detail:unit&#93;</code></td><td>价格 / 单位</td><td>产品与自建模型才有</td></tr>
+          <tr><td><code>&#91;detail:points&#93;</code></td><td>要点 / 项目亮点</td><td>直接输出会拼成「A、B、C」，要逐条渲染用 <code>&#123;wzcms:each field="points"&#125;</code></td></tr>
+          <tr><td><code>&#91;detail:tags&#93;</code></td><td>标签组</td><td>同上，多条时用 <code>&#123;wzcms:each field="tags"&#125;</code></td></tr>
+          <tr><td><code>&#91;detail:seo_title&#93;</code></td><td>SEO 标题（高级管理）</td><td>这条内容自己配的原文，没配为空，可在 <code>&#123;wzcms:if&#125;</code> 里判断</td></tr>
+          <tr><td><code>&#91;detail:seo_description&#93;</code></td><td>SEO 描述（高级管理）</td><td>同上</td></tr>
+          <tr><td><code>&#91;detail:seo_keywords&#93;</code></td><td>SEO 关键词（高级管理）</td><td>同上</td></tr>
+          <tr><td><code>&#91;detail:url&#93;</code></td><td>自动生成</td><td>这条内容自己的地址，做分享、表单回跳时用</td></tr>
+          <tr><td><code>&#91;detail:id&#93;</code> / <code>&#91;detail:featured&#93;</code></td><td>内部 ID / 是否推荐</td><td>调试或做条件判断时用</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>7.3 能写在里面的标签</h3>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>写法</th><th>作用</th></tr></thead>
+        <tbody>
+          <tr><td><code>&#123;wzcms:breadcrumb&#125;</code></td><td>面包屑「首页 / 栏目 / 当前标题」，自动生成</td></tr>
+          <tr><td><code>&#123;wzcms:related num=3&#125;</code></td><td>相关推荐，取同栏目其他内容，不够时自动用别的栏目补齐；里面字段写 <code>&#91;list:xxx&#93;</code></td></tr>
+          <tr><td><code>&#123;wzcms:if item.image&#125;</code> / <code>&#123;wzcms:if item.points&#125;</code></td><td>条件判断，字段有值才输出这一块</td></tr>
+          <tr><td><code>&#123;wzcms:each field="points"&#125;</code></td><td>数组字段逐条渲染，循环里用 <code>&#91;item:value&#93;</code></td></tr>
+          <tr><td><code>&#123;wzcms:include file="_head"&#125;</code></td><td>公共头尾，放在 <code>&#123;wzcms:detail&#125;</code> <b>外面</b></td></tr>
+          <tr><td><code>&#91;curcat:name&#93;</code> 等</td><td>当前栏目的通用字段，页面任何位置都能取（见 5.5）</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>7.4 完整示例：文章详情页</h3>
+      <p>下面这一整段就是 <code>news-detail.html</code> 的主体，复制过去换成自己的样式类即可：</p>
+      <pre class="doc-code"><code>&#123;wzcms:include file="_head"&#125;
+
+&#123;wzcms:detail&#125;
+&lt;article class="article"&gt;
+  &lt;div class="wrap wrap--narrow"&gt;
+
+    &#123;wzcms:breadcrumb&#125;
+    &lt;h1&gt;&#91;detail:title&#93;&lt;/h1&gt;
+    &lt;div class="meta"&gt;&#91;detail:catname&#93; · &#91;detail:date&#93;&lt;/div&gt;
+
+    &#123;wzcms:if item.image&#125;
+    &lt;img class="article-cover" src="&#91;detail:image&#93;" alt="&#91;detail:title&#93;"&gt;
+    &#123;/wzcms:if&#125;
+
+    &lt;div class="body"&gt;&#91;detail:content&#93;&lt;/div&gt;
+
+    &#123;wzcms:if item.points&#125;
+    &lt;ul class="points"&gt;
+      &#123;wzcms:each field="points"&#125;
+      &lt;li&gt;&#91;item:value&#93;&lt;/li&gt;
+      &#123;/wzcms:each&#125;
+    &lt;/ul&gt;
+    &#123;/wzcms:if&#125;
+
+  &lt;/div&gt;
+&lt;/article&gt;
+
+&lt;section class="section"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;h2&gt;相关阅读&lt;/h2&gt;
+    &lt;div class="news-grid"&gt;
+      &#123;wzcms:related num=3&#125;
+      &lt;article class="post"&gt;
+        &lt;h3&gt;&lt;a href="&#91;list:url&#93;"&gt;&#91;list:title&#93;&lt;/a&gt;&lt;/h3&gt;
+        &lt;span&gt;&#91;list:date&#93;&lt;/span&gt;
+      &lt;/article&gt;
+      &#123;/wzcms:related&#125;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&#123;/wzcms:detail&#125;
+
+&#123;wzcms:include file="_foot"&#125;</code></pre>
+      <p>几个容易踩的点：</p>
+      <ul>
+        <li><b>别手写详情地址</b>：一律用 <code>&#91;detail:url&#93;</code>。栏目改标识、文章换栏目后旧地址会自动 301，手写的死链不会。</li>
+        <li><b>正文不要再转义</b>：<code>&#91;detail:content&#93;</code> 已经是清洗过的 HTML，直接输出；外面再套一层转义会把标签当文字打出来。</li>
+        <li><b>图片先判断再输出</b>：没上传封面时 <code>&#91;detail:image&#93;</code> 是空串，直接写 <code>&lt;img src=""&gt;</code> 会出一个破图。用 <code>&#123;wzcms:if item.image&#125;</code> 包住，或者退回 <code>&#91;detail:cover&#93;</code> 的渐变色块。</li>
+        <li><b>要点和标签组是数组</b>：直接输出会拼成「A、B、C」；要做成带圆点的列表，用 <code>&#123;wzcms:each field="points"&#125;</code> 逐条渲染。</li>
+        <li><b>SEO 三项只是原文</b>：<code>&#91;detail:seo_title&#93;</code> 没配就是空串；页头统一用 <code>&#123;wzcms:seo_title&#125;</code>，它会按「本条 SEO → 内容标题」自动回退（见 5.4）。</li>
+      </ul>
+
+      <hr>
+      <h2 id="sec-page">八、专题页面标签</h2>
+      <p>「关于我们」「联系我们」这类只有一篇内容的页面，用<b>专题模型</b>：一个栏目对应一篇文章。后台在 <b>导航栏目</b> 新建时把内容模型选成专题模型，填好前台模板（如 <code>about.html</code>），保存后点该行行尾的「专题」按钮编辑内容。</p>
+      <pre class="doc-code"><code>&#123;wzcms:page slug="about"&#125;
+  &lt;div class="wrap"&gt;
+    &lt;h1&gt;&#91;page:title&#93;&lt;/h1&gt;
+    &lt;p class="sub"&gt;&#91;page:subtitle&#93;&lt;/p&gt;
+    &lt;time&gt;&#91;page:date&#93;&lt;/time&gt;
+
+    &#123;wzcms:if item.image&#125;
+    &lt;img src="&#91;page:image&#93;" alt="&#91;page:title&#93;"&gt;
+    &#123;/wzcms:if&#125;
+
+    &lt;div class="rich"&gt;&#91;page:content&#93;&lt;/div&gt;
+  &lt;/div&gt;
+&#123;/wzcms:page&#125;</code></pre>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>写法</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>slug="about"</code></td><td>按栏目标识取，最常用</td></tr>
+          <tr><td><code>cat="page-about"</code></td><td>按栏目 ID 取</td></tr>
+          <tr><td><code>id="…"</code></td><td>按专题内容 ID 取</td></tr>
+        </tbody>
+      </table></div>
+      <p>可用字段：<code>&#91;page:title&#93;</code> 标题、<code>&#91;page:subtitle&#93;</code> 副标题、<code>&#91;page:summary&#93;</code> 摘要、<code>&#91;page:content&#93;</code> 正文（原样输出）、<code>&#91;page:image&#93;</code> 图片、<code>&#91;page:date&#93;</code> 发布时间、<code>&#91;page:slug&#93;</code> 标识、<code>&#91;page:seoTitle&#93;</code> / <code>&#91;page:seoDescription&#93;</code> SEO 两项。</p>
+
+      <hr>
+      <h2 id="sec-form">九、表单标签（完整示例）</h2>
+      <p>表单都是「前台提交 → 后台收件」。WZCMS 有两种：<b>内置询盘表单</b>（一行标签就出全套字段）和<b>自定义表单</b>（后台自己搭字段）。</p>
+
+      <h3>9.1 内置询盘表单</h3>
+      <p>后台位置：提交的数据进 <b>询盘管理</b>。一行标签就生成「称呼、手机号、咨询类型、预算范围、需求说明」五项加提交按钮，自带校验和提交脚本：</p>
+      <pre class="doc-code"><code>&#123;wzcms:form&#125;
+
+&lt;!-- 改按钮文字 --&gt;
+&#123;wzcms:form btn="立即咨询"&#125;</code></pre>
+      <p>完整一点的外层写法（带标题、说明、电话兜底）：</p>
+      <pre class="doc-code"><code>&lt;section class="section section--soft" id="inquiry"&gt;
+  &lt;div class="wrap"&gt;
+    &lt;div class="section-head"&gt;
+      &lt;span class="eyebrow"&gt;免费获取方案&lt;/span&gt;
+      &lt;h2 class="section-title"&gt;说说你的需求，24 小时内给方案&lt;/h2&gt;
+      &lt;p class="section-desc"&gt;留下手机号即可，我们不会电话轰炸；也可以直接打 &#123;wzcms:phone_display&#125;。&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="form-card"&gt;
+      &#123;wzcms:form btn="提交需求"&#125;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+
+      <h3>9.2 自定义表单</h3>
+      <p>内置字段不够用时，去后台 <b>自定义表单</b> 新建：填表单名称，逐个加字段（单行文本、多行文本、手机号、邮箱、数字、下拉、单选、多选、日期），每个字段可以设是否必填、占位提示；保存后系统会给一个表单标识（形如 <code>form-b411d</code>）。前台把这个标识填进 <code>id</code> 就行。</p>
+      <pre class="doc-code"><code>&#123;wzcms:form id="form-b411d"&#125;
+
+&lt;!-- 同时改按钮文字 --&gt;
+&#123;wzcms:form id="form-b411d" btn="预约看厂"&#125;</code></pre>
+      <p><b>完整示例：一页里同时放「方案咨询」和「预约参观」两个不同表单</b></p>
+      <pre class="doc-code"><code>&lt;section class="section"&gt;
+  &lt;div class="wrap two-col"&gt;
+
+    &lt;!-- 左：内置询盘表单 --&gt;
+    &lt;div class="form-card"&gt;
+      &lt;h3&gt;方案咨询&lt;/h3&gt;
+      &lt;p&gt;不用填太多，留个手机号我们先聊 10 分钟。&lt;/p&gt;
+      &#123;wzcms:form btn="获取方案"&#125;
+    &lt;/div&gt;
+
+    &lt;!-- 右：自定义表单（后台「自定义表单」里搭好的） --&gt;
+    &lt;div class="form-card"&gt;
+      &lt;h3&gt;预约参观 / 看厂&lt;/h3&gt;
+      &lt;p&gt;填好来的人数与日期，我们提前安排讲解。&lt;/p&gt;
+      &#123;wzcms:form id="form-b411d" btn="提交预约"&#125;
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+      <p>自定义表单支持的字段类型与前台呈现：</p>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>后台字段类型</th><th>前台呈现</th><th>典型用途</th></tr></thead>
+        <tbody>
+          <tr><td>单行文本</td><td>输入框</td><td>姓名、公司名</td></tr>
+          <tr><td>多行文本</td><td>多行输入框</td><td>需求说明、备注</td></tr>
+          <tr><td>手机号</td><td>数字键盘输入框</td><td>回电号码</td></tr>
+          <tr><td>邮箱</td><td>邮箱输入框</td><td>接收报价单</td></tr>
+          <tr><td>数字</td><td>数字输入框</td><td>人数、数量</td></tr>
+          <tr><td>下拉</td><td>下拉选择</td><td>预算范围、行业</td></tr>
+          <tr><td>单选</td><td>一排单选按钮</td><td>是否需要上门</td></tr>
+          <tr><td>多选</td><td>一排复选框</td><td>想做的功能（可多选）</td></tr>
+          <tr><td>日期</td><td>日期选择器</td><td>预约日期</td></tr>
+        </tbody>
+      </table></div>
+      <p>要点：</p>
+      <ul>
+        <li>提交后都进 <b>询盘管理</b>；自定义表单来的记录多一列「来源表单」，可以用下拉按表单名字筛选，点开还能看每个字段填了什么；</li>
+        <li>表单的校验和提交脚本由标签自己输出，模板<strong>不需要引 <code>api.js</code></strong>，也不用手写 <code>fetch</code>；</li>
+        <li>想改样式，覆盖 <code>.wz-form</code>、<code>.wz-form-row</code>、<code>.wz-form-submit</code>、<code>.wz-form-tip</code> 这几个类即可；</li>
+        <li>同一页面可以放多个表单，互不干扰。</li>
+      </ul>
+
+      <hr>
+      <h2 id="sec-count">十、统计、条件与数组遍历</h2>
+      <h3>10.1 数量统计</h3>
+      <p>页面上的「12 篇资讯」「8 个案例」这类数字，不要手写死，用标签自动算：</p>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>标签（照抄）</th><th>输出</th><th>统计口径</th></tr></thead>
+        <tbody>
+          <tr><td><code>&#123;wzcms:count type=news&#125;</code></td><td>数字</td><td>已发布资讯条数</td></tr>
+          <tr><td><code>&#123;wzcms:count type=case&#125;</code></td><td>数字</td><td>已发布案例条数</td></tr>
+          <tr><td><code>&#123;wzcms:count type=product&#125;</code></td><td>数字</td><td>已发布产品条数</td></tr>
+          <tr><td><code>&#123;wzcms:count type=自定义模型标识&#125;</code></td><td>数字</td><td>该模型下已发布条数</td></tr>
+          <tr><td><code>&#123;wzcms:catcount type=news&#125;</code></td><td>数字</td><td>资讯类栏目个数</td></tr>
+          <tr><td><code>&#123;wzcms:catcount type=case&#125;</code></td><td>数字</td><td>案例类栏目个数</td></tr>
+        </tbody>
+      </table></div>
+      <pre class="doc-code"><code>&lt;div class="stats"&gt;
+  &lt;div&gt;&lt;b&gt;&#123;wzcms:count type=case&#125;&lt;/b&gt;&lt;small&gt;已交付案例&lt;/small&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;b&gt;&#123;wzcms:catcount type=news&#125;&lt;/b&gt;&lt;small&gt;资讯栏目&lt;/small&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;b&gt;&#123;wzcms:year&#125;&lt;/b&gt;&lt;small&gt;当前年份&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+      <h3>10.2 条件判断</h3>
+      <p>三种写法，配合 <code>&#123;else&#125;</code> 用：</p>
+      <pre class="doc-code"><code>&#123;wzcms:if item.image&#125;           有图
+  &lt;img src="&#91;list:image&#93;" alt="&#91;list:title&#93;"&gt;
+&#123;else&#125;
+  &lt;div class="no-img"&gt;暂无图片&lt;/div&gt;
+&#123;/wzcms:if&#125;
+
+&#123;wzcms:if !item.image&#125;          没图（前面加感叹号）
+  &lt;span&gt;暂无配图&lt;/span&gt;
+&#123;/wzcms:if&#125;
+
+&#123;wzcms:if page=='news'&#125;          判断当前页面（也支持 !=）
+  &lt;h1&gt;新闻资讯&lt;/h1&gt;
+&#123;/wzcms:if&#125;</code></pre>
+      <p>取值顺序：当前数据字段（<code>item.xxx</code>）→ 页面上下文（<code>page</code>/<code>type</code>/<code>cat</code>/<code>id</code>/<code>slug</code>/<code>title</code>）→ 站点设置项。</p>
+      <p>条件里也可以直接写<b>字段标签</b>或<b>带括号的写法</b>，下面四种等价，随便挑一种：</p>
+      <pre class="doc-code"><code>&#123;wzcms:if [nav:name] != '首页'&#125;      字段标签
+&#123;wzcms:if item.name != '首页'&#125;    item. 前缀
+&#123;wzcms:if('[nav:name]' != '首页')&#125;  带括号（字段加引号也行）
+&#123;wzcms:if curcat.custom_desc&#125;      当前栏目的字段</code></pre>
+      <div class="doc-tip">
+        <p>条件必须带<b>比较符</b>（<code>==</code> / <code>!=</code>）或感叹号，否则整块会被判成「假」而完全不输出——页脚、列表这类整块内容就会莫名其妙变空白。</p>
+      </div>
+
+      <h3>10.3 数组字段逐条渲染</h3>
+      <p><code>points</code>（要点）、<code>tags</code>（标签组）、<code>features</code>（套餐特色）这些字段本身是数组，<code>&#91;list:points&#93;</code> 只会拼成「A、B、C」。要带图标、带序号逐条渲染，用 <code>&#123;wzcms:each&#125;</code>：</p>
+      <pre class="doc-code"><code>&#123;wzcms:each field="points"&#125;
+  &lt;li&gt;&lt;span class="no"&gt;&#91;item:no&#93;&lt;/span&gt;&#91;item:value&#93;&lt;/li&gt;
+&#123;/wzcms:each&#125;</code></pre>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>字段</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>&#91;item:value&#93;</code></td><td>纯字符串数组的当前值（<code>points</code>、<code>tags</code>）</td></tr>
+          <tr><td><code>&#91;item:xxx&#93;</code></td><td>对象数组里的字段（<code>features</code> 每项有 <code>on</code> / <code>text</code>）</td></tr>
+          <tr><td><code>&#91;item:i&#93;</code> / <code>&#91;item:n&#93;</code> / <code>&#91;item:no&#93;</code></td><td>序号：1 起 / 0 起 / <code>01</code></td></tr>
+        </tbody>
+      </table></div>
+      <p><code>&#123;wzcms:each&#125;</code> 只能写在块标签内部，遍历的是「当前这条数据」的同名数组字段。</p>
+
+      <hr>
+      <h2 id="sec-links">十一、友情链接标签</h2>
+      <p>后台位置：<b>友情链接</b>。底部那排链接用它输出：</p>
+      <pre class="doc-code"><code>&lt;div class="links"&gt;
+  &#123;wzcms:links&#125;
+  &lt;a href="&#91;link:url&#93;" target="_blank" rel="noopener nofollow" title="&#91;link:desc&#93;"&gt;&#91;link:name&#93;&lt;/a&gt;
+  &#123;/wzcms:links&#125;
+&lt;/div&gt;</code></pre>
+      <p>字段：<code>&#91;link:name&#93;</code> 站点名、<code>&#91;link:url&#93;</code> 网址、<code>&#91;link:desc&#93;</code> 说明、<code>&#91;link:logo&#93;</code> LOGO、<code>&#91;link:i&#93;</code> 序号。</p>
+
+      <hr>
+      <h2 id="sec-custom">十二、自定义标签</h2>
+      <p>不属于上面任何一类的内容（客服热线、合作方 LOGO、二维码、一句口号），用后台 <b>模板与标签 → 自定义标签</b> 自己定义：起个英文标签名、选呈现方式、填内容，前台写 <code>&#123;wzcms:标签名&#125;</code> 就显示。</p>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>呈现方式</th><th>内容填什么</th><th>前台输出</th></tr></thead>
+        <tbody>
+          <tr><td>文本</td><td>一段文字，如 <code>400-888-0000</code></td><td>纯文字</td></tr>
+          <tr><td>图片</td><td>图片地址或上传的图片</td><td>一张 <code>&lt;img&gt;</code></td></tr>
+          <tr><td>富文本</td><td>带简单排版的文字</td><td>排好版的 HTML</td></tr>
+          <tr><td>链接</td><td>一个网址</td><td>可点击的文字链接（文字取标签名称）</td></tr>
+          <tr><td>数字</td><td>一个数字，如 <code>2026</code></td><td>纯数字</td></tr>
+        </tbody>
+      </table></div>
+      <pre class="doc-code"><code>&lt;!-- 后台建了 hotline（文本）：400-888-0000 --&gt;
+&lt;p class="hotline"&gt;服务热线：&#123;wzcms:hotline&#125;&lt;/p&gt;
+
+&lt;!-- 后台建了 partner（图片） --&gt;
+&lt;div class="partner"&gt;&#123;wzcms:partner&#125;&lt;/div&gt;
+
+&lt;!-- 后台建了 github（链接） --&gt;
+&lt;p&gt;开源仓库：&#123;wzcms:github&#125;&lt;/p&gt;</code></pre>
+      <p>标签名只能小写字母开头，可带数字和下划线；不能和系统标签重名。改号码、换图只改后台，模板不用动。</p>
+
+      <hr>
+      <h2 id="sec-url">十三、地址规则与模板文件</h2>
+      <h3>13.1 前台地址</h3>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>页面</th><th>地址</th><th>用哪个模板</th></tr></thead>
+        <tbody>
+          <tr><td>首页</td><td><code>/</code> 或 <code>/index.html</code></td><td><code>index.html</code></td></tr>
+          <tr><td>栏目页</td><td><code>/hangye/</code>、<code>/ccde03/</code></td><td>栏目列表页模板（见 5.1）</td></tr>
+          <tr><td>栏目页分页</td><td><code>/hangye/?page=2</code></td><td>同上</td></tr>
+          <tr><td>文章详情</td><td><code>/hangye/1</code>、<code>/ccde03/13</code></td><td>栏目详情页模板（见 5.1）</td></tr>
+          <tr><td>专题页</td><td><code>/about.html</code>、<code>/contact.html</code></td><td>栏目里指定的模板文件</td></tr>
+          <tr><td>后台</td><td><code>/admin/</code></td><td>—</td></tr>
+        </tbody>
+      </table></div>
+      <p>文章编号全局唯一、自动分配、删除不复用；栏目改标识或文章换栏目时，旧地址会自动 301 到新地址。旧的 <code>/news/{id}.html</code>、<code>/case/{id}.html</code>、<code>/list/{栏目ID}.html</code> 也都 301。模板里 <strong>不要手写详情地址</strong>，统一用 <code>&#91;list:url&#93;</code> / <code>&#91;detail:url&#93;</code>。</p>
+
+      <h3>13.2 模板文件命名</h3>
+      <ul>
+        <li>列表页：资讯 <code>news.html</code>、案例 <code>cases.html</code>、产品 <code>products.html</code>、自建模型 <code>{模型标识}.html</code>（要自己建）、通用 <code>list.html</code>；</li>
+        <li>详情页：<code>news-detail.html</code>、<code>case-detail.html</code>、<code>{模型标识}-detail.html</code>、通用 <code>show.html</code>；</li>
+        <li><b>通用模板</b>：<code>list.html</code>（通用列表模板）、<code>show.html</code>（通用详情模板），两个都是「自动显示当前栏目信息 + 自动列出该栏目内容」的成品页；</li>
+        <li>公共片段：<code>_head.html</code>、<code>_foot.html</code>；</li>
+        <li>栏目可以在后台单独指定列表页 / 详情页模板，优先于以上默认。</li>
+      </ul>
+      <div class="doc-tip">
+        <p><b>想让多个栏目共用一个模板？</b>在「导航栏目 → 编辑」里把该栏目的「列表页模板」选 <code>list.html</code>、「详情页模板」选 <code>show.html</code>，这个栏目就会用通用版式；以后再加栏目，重复选一次即可，不用再复制模板。通用模板会自己取当前栏目的标题、描述、条数，并只列出本栏目的内容。什么都不配的自建模型栏目，也会自动落到这两个通用模板上。</p>
+      </div>
+      <div class="doc-tip">
+        <p>模板包里的文件都是纯 HTML，不要写 PHP。图片、CSS、JS 统一用根路径（<code>/assets/…</code>、<code>/uploads/…</code>），别写 <code>../</code> 相对路径——栏目页和详情页层级不同，相对路径会解析错。</p>
+      </div>
+
+      <hr>
+      <h2 id="sec-map">十四、标签 ↔ 后台对照表</h2>
+      <p>想改网页上某块内容，按这张表找后台位置：</p>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>想改的内容</th><th>用的标签</th><th>后台去哪改</th></tr></thead>
+        <tbody>
+          <tr><td>公司名、电话、邮箱、地址、备案号、时段</td><td><code>&#123;wzcms:company&#125;</code> 等</td><td>站点设置 → 基本信息</td></tr>
+          <tr><td>LOGO</td><td><code>&#123;wzcms:logo&#125;</code> / <code>&#123;wzcms:logo_img&#125;</code></td><td>站点设置 → 基本信息</td></tr>
+          <tr><td>微信二维码、公众号二维码</td><td><code>&#123;wzcms:wechat_qr_img&#125;</code> / <code>&#123;wzcms:official_qr_img&#125;</code></td><td>站点设置 → 基本信息</td></tr>
+          <tr><td>页面标题、描述、关键词</td><td><code>&#123;wzcms:seo_title&#125;</code> 等</td><td>站点设置 → SEO（全站默认）</td></tr>
+          <tr><td>某个栏目自己的 SEO</td><td><code>&#123;wzcms:title&#125;</code> / <code>&#123;wzcms:cat_seo_title&#125;</code></td><td>导航栏目 → 编辑 → 栏目 SEO</td></tr>
+          <tr><td>单条内容的 SEO</td><td><code>&#123;wzcms:title&#125;</code> / <code>&#91;detail:seo_title&#93;</code></td><td>编辑内容 → 高级管理</td></tr>
+          <tr><td>顶部菜单、二级菜单</td><td><code>&#123;wzcms:nav&#125;</code></td><td>导航栏目</td></tr>
+          <tr><td>栏目分类、筛选条</td><td><code>&#123;wzcms:catlist&#125;</code></td><td>导航栏目</td></tr>
+          <tr><td>当前是哪个栏目（共用模板）</td><td><code>&#91;curcat:name&#93;</code> / <code>&#123;wzcms:cat_name&#125;</code></td><td>导航栏目（页面所在栏目）</td></tr>
+          <tr><td>资讯、公告、文章</td><td><code>&#123;wzcms:list type=news&#125;</code></td><td>资讯管理</td></tr>
+          <tr><td>客户案例</td><td><code>&#123;wzcms:list type=case&#125;</code></td><td>案例管理</td></tr>
+          <tr><td>产品、价格、型号</td><td><code>&#123;wzcms:list type=product&#125;</code></td><td>产品管理</td></tr>
+          <tr><td>自己新增的内容类型</td><td><code>&#123;wzcms:list type=标识&#125;</code></td><td>导航栏目（选「＋新建内容模型」）</td></tr>
+          <tr><td>关于我们、联系我们这类单页</td><td><code>&#123;wzcms:page&#125;</code></td><td>导航栏目 → 行尾「专题」</td></tr>
+          <tr><td>咨询表单</td><td><code>&#123;wzcms:form&#125;</code></td><td>提交后进「询盘管理」</td></tr>
+          <tr><td>自己搭的表单</td><td><code>&#123;wzcms:form id="…"&#125;</code></td><td>自定义表单</td></tr>
+          <tr><td>底部友情链接</td><td><code>&#123;wzcms:links&#125;</code></td><td>友情链接</td></tr>
+          <tr><td>热线、二维码、口号这类零散内容</td><td><code>&#123;wzcms:你的标签名&#125;</code></td><td>模板与标签 → 自定义标签</td></tr>
+          <tr><td>换模板、清编译缓存</td><td>（无标签）</td><td>模板与标签</td></tr>
+        </tbody>
+      </table></div>
+
+      <hr>
+      <h2 id="sec-faq">十五、常见问题</h2>
+      <p><strong>Q：页面上直接显示了花括号，标签没生效？</strong></p>
+      <p>依次检查：① 文件是不是在 <code>templates/</code> 下的模板包里（根目录老页面不解析标签）；② 前缀是不是写成 <code>wzcms:</code>；③ 成对标签有没有闭合；④ 后台「模板与标签」里启用的模板包对不对。</p>
+      <p><strong>Q：后台改了内容，前台没变？</strong></p>
+      <p>先确认保存成功、状态是「已发布」；还不变就去「模板与标签」点「清空模板编译缓存」再刷新。<code>&#123;wzcms:count&#125;</code> 这类数字也只统计已发布的内容。</p>
+      <p><strong>Q：分页不显示 / 只有一个「下一页」？</strong></p>
+      <p><code>&#123;wzcms:pager&#125;</code> 必须放在 <code>&#123;wzcms:list paged=1&#125;</code> 之后；条数不足一页时它本来就不显示，这是正常的。</p>
+      <p><strong>Q：几个栏目共用一个模板，怎么知道现在渲染的是哪个栏目？</strong></p>
+      <p>用<b>当前栏目通用字段</b>：<code>&#91;curcat:name&#93;</code>（栏目名）、<code>&#91;curcat:url&#93;</code>（栏目地址）、<code>&#91;curcat:desc&#93;</code>（栏目简介）、<code>&#91;curcat:count&#93;</code>（条数）等，页面任何位置都能取；等价的标签写法是 <code>&#123;wzcms:cat_name&#125;</code>、<code>&#123;wzcms:cat_url&#125;</code>……详见 5.5。注意它和「这条内容属于哪个栏目」（<code>&#91;list:catname&#93;</code>）不是一回事。</p>
+      <p><strong>Q：列表页什么都不出，但后台明明有内容？</strong></p>
+      <p>最常见是 <code>type</code> 写错：案例要用 <code>type=case</code>（不是 <code>cases</code>），自建模型要用建模型时那个英文标识。其次看 <code>cat</code> 有没有误填成中文栏目名——要填<b>栏目 ID</b>（如 <code>hangye</code>、<code>cat-c574c6c1</code>）或<b>栏目标识</b>（如 <code>ccde03</code>）。</p>
+      <p><strong>Q：栏目配了 SEO，前台标题没变？</strong></p>
+      <p>看模板第一行的 <code>&#123;wzcms:set …&#125;</code> 有没有加 <code>fallback="1"</code>。没加的话静态文案会无条件盖掉栏目配置；加上之后才是「栏目优先、模板兜底」。另外栏目页地址要用 <code>/{栏目标识}/</code>，直接访问 <code>news.html?cat=…</code> 不算栏目页。</p>
+      <p><strong>Q：详情页 404？</strong></p>
+      <p>内容必须是「已发布」；地址用 <code>&#91;list:url&#93;</code> 生成，不要手拼 <code>/news/xxx.html</code> 这类旧地址（虽然会 301，但容易拼错）。</p>
+      <p><strong>Q：详情页能打开，但页面内容一块空白？</strong></p>
+      <p>三种可能：① <code>&#123;wzcms:detail&#125;</code> 里带了 <code>id=</code> 但填成了前台地址里的<b>数字编号</b>（要填后台内容的内部 ID，见 7.1）；② <code>type</code> 写错（案例是 <code>case</code>，不是 <code>cases</code>）；③ 标签写在 <code>&#123;wzcms:detail&#125;</code> 外面，取不到数据。整块不渲染不报错，就是这几种。</p>
+      <p><strong>Q：表单提交了，后台在哪看？</strong></p>
+      <p>都在「询盘管理」。自定义表单的记录多一列「来源表单」，可以按表单名筛，点开能看到每个字段。</p>
+      <p><strong>Q：一页想放两个表单可以吗？</strong></p>
+      <p>可以，表单脚本互不干扰。内置 <code>&#123;wzcms:form&#125;</code> 和自定义 <code>&#123;wzcms:form id="…"&#125;</code> 也能混着放。</p>
+      <p><strong>Q：图片不显示？</strong></p>
+      <p><code>&#91;list:image&#93;</code> 输出的是根路径（<code>/uploads/…</code>）。模板里别用 <code>../assets/…</code>；无图时用 <code>&#123;wzcms:if item.image&#125;</code> 判断，或用 <code>&#91;list:cover&#93;</code> 出渐变色块兜底。</p>
+      <p><strong>Q：栏目页和「案例样板」那种汇总页什么区别？</strong></p>
+      <p>栏目页 <code>/{栏目标识}/</code> 只出这个栏目的内容；<code>/cases.html</code> 这类汇总页在模板里没写 <code>cat</code>，会出全部。两者可以用同一个模板文件渲染，靠 <code>cat</code> 自动区分。</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <div data-reveal>
+      <h2>还是不清楚？我们帮你过一遍</h2>
+      <p>后台每个模块、每个字段、每个标签，几分钟就能讲清楚，之后你自己就能改版式和文案。</p>
+    </div>
+    <div class="cta-actions" data-reveal data-delay="2">
+      <a class="btn btn--lg" href="/contact.html">找我们聊聊</a>
+      <a class="btn btn--lg btn--ghost" href="tel:{wzcms:phone}" data-site="phone">{wzcms:phone_display}</a>
+    </div>
+  </div>
+</section>
+</main>
+
+{wzcms:include file="_foot"}

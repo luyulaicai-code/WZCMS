@@ -1,0 +1,84 @@
+# 微站官网 · Apache 部署配置（PHP 版）
+# 把 /api/* 重写到 php/api.php，其余静态资源由 Apache 直接托管
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 关闭 TRACE/TRACK（可被用于跨站追踪）
+    RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK)$
+    RewriteRule .* - [F,L]
+
+    # 阻止直接访问后端目录里的敏感文件（配置/迁移/库文件）
+    RewriteRule ^php/(config|migrate|router)\.php$ - [F,L]
+    RewriteRule ^php/lib/ - [F,L]
+    RewriteRule ^php/sql/ - [F,L]
+    # 公共头尾片段不对外单独访问
+    RewriteRule ^template/ - [F,L]
+    # 模板源码与编译缓存不对外；只放行模板包里的静态资源
+    RewriteRule ^runtime/ - [F,L]
+    RewriteRule ^docs/ - [F,L]
+    RewriteRule ^templates/(?!.*/assets/) - [F,L]
+    RewriteRule ^templates/.*\.(html|php|json|md)$ - [F,L]
+    # 数据备份、部署脚本、项目内部数据不对外（含 db.json / SQL 导出）
+    RewriteRule ^(backup|deploy|\.workbuddy)/ - [F,L]
+    # 点文件（保留 .well-known 供证书校验）与脚本、数据类后缀
+    RewriteRule (^|/)(\.env|\.htaccess|\.git|\.user\.ini) - [F,L]
+    RewriteRule \.(sql|bat|ini|log|sh|ps1|md)$ - [F,L]
+
+    # 统一文章地址：/栏目标识/文章编号（如 /hangye/1），真实文件优先
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^([a-z0-9][a-z0-9-]{0,59})/(\d{1,10})/?$ detail.php?article=$1&nid=$2 [QSA,L]
+
+    # 栏目首页：/栏目标识/ 与 /栏目标识（如 /hangye/）
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^([a-z0-9][a-z0-9-]{0,59})/?$ detail.php?cat=$1 [QSA,L]
+
+    # 旧地址：/news/xxx.html、/case/xxx.html、/{类型}/{id}.html → detail.php 里 301 到新地址
+    RewriteRule ^news/([A-Za-z0-9_-]+)\.html$ detail.php?type=news&id=$1 [QSA,L]
+    RewriteRule ^case/([A-Za-z0-9_-]+)\.html$ detail.php?type=case&id=$1 [QSA,L]
+    RewriteRule ^list/([A-Za-z0-9_-]+)\.html$ detail.php?list=$1 [QSA,L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^([a-z][a-z0-9-]{1,39})/([A-Za-z0-9_-]+)\.html$ detail.php?type=$1&id=$2 [QSA,L]
+
+    # 根目录页面被模板包接管后，老 .html 文件可以删掉；
+    # 文件不存在时交给 detail.php 用模板渲染，链接不会 404
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^([A-Za-z0-9_-]+)\.html$ detail.php?page=$1 [QSA,L]
+
+    # 首页：index.html 可能已被模板包取代
+    RewriteRule ^$ detail.php?page=index [L]
+
+    # 前台页面默认首页
+    DirectoryIndex index.html
+
+    # 让 .html 页面也走 PHP 解析（页面用 include 引入 template/head.php、foot.php 公共头尾）
+    # 网址仍是 xxx.html，对 SEO 与既有链接零影响
+    AddHandler application/x-httpd-php .html
+
+    # API 请求交给 PHP 入口
+    RewriteRule ^api/(.*)$ php/api.php [QSA,L]
+</IfModule>
+
+# 失效页面统一返回 404 页（404.html 由 PHP 解析，内含公共头尾）
+ErrorDocument 404 /404.html
+
+# 关闭目录列表，避免 /uploads/ 等目录被逐个罗列
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+
+# 安全响应头（与程序内 security_headers() 一致，双重保障）
+<IfModule mod_headers.c>
+    Header always unset X-Powered-By
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Content-Security-Policy "frame-ancestors 'self'; object-src 'none'; base-uri 'self'"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+AddDefaultCharset UTF-8

@@ -1,0 +1,27 @@
+{wzcms:set title="关于我们 — WZCMS Demo" desc="WZCMS Demo 的专题页示例：专题栏目对应一篇内容，用 page 标签输出。" keywords="WZCMS,Demo,关于" fallback="1"}
+{wzcms:include file="_head"}
+<main>
+
+<!-- 专题页示例：{wzcms:page slug="about"} 输出专题栏目对应的那一篇内容 -->
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumb" aria-label="面包屑">
+      <a href="/index.html">首页</a> ›
+      <span class="current">关于我们</span>
+    </nav>
+    <h1>关于我们</h1>
+    <p>一个专题栏目对应一篇内容，在后台「导航栏目」里点该行行尾的「专题」按钮即可编辑。</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap article-wrap">
+    {wzcms:page slug="about"}
+    <div class="prose">[page:content]</div>
+    {/wzcms:page}
+  </div>
+</section>
+
+</main>
+
+{wzcms:include file="_foot"}
