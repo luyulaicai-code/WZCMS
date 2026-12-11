@@ -18,7 +18,7 @@ NOW = '2026-01-05 10:00:00'
 HASH = '$2y$10$7UhuG1GrdF8oNJuHRBPpHebJJZwNMTBzPw6eFMk.uS5x9ZQ/K.VCK'
 out = [
     "-- WZCMS Demo · 示例数据",
-    "-- 默认后台账号：admin / tKL1lUAuIWsVq4MF（公开仓库的初始口令，部署后请立刻改掉）",
+    "-- 默认后台账号：admin（初始口令不随仓库提供，导入后用 php/tools/set_admin_password.php 设置）",
     "-- 导入方式：mysql -u 用户名 -p 数据库名 < php/sql/demo_data.sql",
     "",
 ]
