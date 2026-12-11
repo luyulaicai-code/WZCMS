@@ -3,8 +3,8 @@
 -- 导入：mysql -u 用户名 -p 数据库名 < database.sql
 -- 只想装结构不要示例数据：改用 php/sql/schema.sql
 --
--- 默认后台账号：admin / tKL1lUAuIWsVq4MF
---   ⚠ 这是公开仓库里的初始口令，任何人都能看到。部署后第一件事就是改掉：
+-- 默认后台账号：admin（初始口令不随仓库提供）
+--   导入后请立刻设置自己的口令：
 --     php php/tools/set_admin_password.php 你的新口令
 -- ============================================================
 
@@ -34,7 +34,7 @@ CREATE TABLE `admin` (
 
 LOCK TABLES `admin` WRITE;
 /*!40000 ALTER TABLE `admin` DISABLE KEYS */;
-INSERT INTO `admin` (`id`, `username`, `name`, `password_hash`, `updated_at`) VALUES (1,'admin','演示管理员','$2y$10$5zm3WsAooy.QnvZEURF.POgcEXf4vjRqIw8kc12LLyyxwt7vjtLMy','2026-01-05 10:00:00');
+INSERT INTO `admin` (`id`, `username`, `name`, `password_hash`, `updated_at`) VALUES (1,'admin','演示管理员','$2y$10$7UhuG1GrdF8oNJuHRBPpHebJJZwNMTBzPw6eFMk.uS5x9ZQ/K.VCK','2026-01-05 10:00:00');
 /*!40000 ALTER TABLE `admin` ENABLE KEYS */;
 UNLOCK TABLES;
 DROP TABLE IF EXISTS `article_seq`;

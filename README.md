@@ -38,19 +38,20 @@ php -S 127.0.0.1:8000 php/router.php
 | http://127.0.0.1:8000/manual.html | 标签说明书（模板怎么写） |
 | http://127.0.0.1:8000/admin/ | 管理后台 |
 
-**默认后台账号：`admin`** —— 初始口令写在 `database.sql` 顶部注释里（这是公开仓库，任何人都能看到）。
+**默认后台账号：`admin`** —— 仓库里**不提供初始口令**（公开仓库不存放任何可用凭据）。导入数据库后，用一条命令设置你自己的口令：
 
-> ⚠ **部署后第一件事**：改掉后台口令，并换掉数据库口令。
+```bash
+php php/tools/set_admin_password.php 你的新口令
+```
+
+> ⚠ **部署后必做的三件事**
 >
-> ```bash
-> php php/tools/set_admin_password.php 你的新口令
-> ```
->
-> 数据库口令在 `php/config.php` 里默认为空，请自行填写，或用环境变量注入（更安全，密码不进代码库）：
->
-> ```bash
-> export DB_NAME=wzcms DB_USER=wzcms DB_PASS='你的数据库密码'
-> ```
+> 1. 设置后台口令（上面那条命令）
+> 2. 设置数据库口令：`php/config.php` 里 `DB_PASS` 默认为空，请自行填写；更推荐用环境变量注入，密码就不进代码库：
+>    ```bash
+>    export DB_NAME=wzcms DB_USER=wzcms DB_PASS='你的数据库密码'
+>    ```
+> 3. 删掉服务器上的 `database.sql`（它只用于初始化，装完即可移除）
 
 > 只想要空库、不要示例数据：改用 `php/sql/schema.sql`（只有表结构）。
 
@@ -181,7 +182,7 @@ php php/tools/integrity.php check   # 之后定期比对
 
 ## 八、安全建议
 
-- **仓库里不含任何可用口令**：数据库口令默认留空，后台初始口令写在 `database.sql` 顶部注释（公开可见），部署后立刻改掉
+- **仓库里不含任何可用口令**：数据库口令默认留空；后台账号只有用户名，初始口令不随仓库提供，导入后用 `php/tools/set_admin_password.php` 设置
 - 部署后建议按这个顺序做：改后台口令 → 填数据库口令 → 删掉 `database.sql`（或改成不含口令的版本）→ 建文件完整性基线
 - `uploads/` 已用 `.htaccess` 禁止脚本执行；Nginx 环境请自行加 `location ~ ^/uploads/.*\.(php|phtml|phar)$ { deny all; }`
 - 上线后跑一次 `php php/tools/integrity.php init` 建立基线

@@ -1,9 +1,9 @@
 -- WZCMS Demo · 示例数据
--- 默认后台账号：admin / tKL1lUAuIWsVq4MF（公开仓库的初始口令，部署后请立刻改掉）
+-- 默认后台账号：admin（初始口令不随仓库提供，导入后用 php/tools/set_admin_password.php 设置）
 -- 导入方式：mysql -u 用户名 -p 数据库名 < php/sql/demo_data.sql
 
 INSERT INTO `admin` (`id`, `username`, `name`, `password_hash`, `updated_at`) VALUES
-  (1, 'admin', '演示管理员', '$2y$10$5zm3WsAooy.QnvZEURF.POgcEXf4vjRqIw8kc12LLyyxwt7vjtLMy', '2026-01-05 10:00:00');
+  (1, 'admin', '演示管理员', '$2y$10$7UhuG1GrdF8oNJuHRBPpHebJJZwNMTBzPw6eFMk.uS5x9ZQ/K.VCK', '2026-01-05 10:00:00');
 
 INSERT INTO `settings` (`id`, `site_name`, `company`, `slogan`, `phone`, `phone_display`, `email`, `address`, `icp`, `copyright`, `hours`, `wechat`, `wechat_qr`, `official_qr`, `custom_tags`, `logo`, `template`, `seo_title`, `seo_description`, `keywords`, `mail`) VALUES
   (1, 'WZCMS Demo', '示例科技有限公司', '后台存内容，模板写标签，前台自动显示', '400-000-1234', '400-000-1234', 'hello@example.com', '示例市示例区示例路 88 号', '京ICP备00000000号', '© {year} 示例科技有限公司 · Powered by WZCMS', '周一至周五 9:00 – 18:00', 'demo-wx', '', '', NULL, '/assets/img/logo.svg', 'demo', 'WZCMS Demo — 轻量的企业内容管理系统', 'WZCMS 是一套用模板标签驱动的企业内容管理系统：后台管理栏目与内容，模板里写标签，前台自动渲染。', 'WZCMS,内容管理系统,模板标签,企业官网', NULL);
